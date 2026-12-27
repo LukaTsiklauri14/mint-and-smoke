@@ -77,7 +77,7 @@ Error text goes on foam or white, never on mint.
 - **Caprasimo** (400): logo, `h1`, `h2`. Never for small text.
 - **Albert Sans** (400 to 800): everything else. Body is 18px with line-height 1.55.
 - **Noto Serif Georgian** (800): only the small Georgian name in the footer, "პიტნა და კვამლი", 17px, with `lang="ka"`.
-- `h1`: `clamp(50px, 7.4vw, 106px)`, line-height 0.98. `h2`: `clamp(32px, 3.4vw, 46px)`, or up to 58px on the home page.
+- `h1`: `clamp(50px, 7.4vw, 106px)`, line-height 0.98. At 320px about 40px, and very long words may break, so names like "Boulevardier" fit. `h2`: `clamp(32px, 3.4vw, 46px)`, or up to 58px on the home page.
 - Sentence case everywhere. No all-caps labels.
 
 ### Details
@@ -91,7 +91,7 @@ Error text goes on foam or white, never on mint.
 ### Hover effects (graded)
 
 All with a transition of about 0.2s, turned off under `prefers-reduced-motion`:
-- Buttons get darker (cherry becomes `#8a102d`). Nav links get the cherry underline.
+- Buttons get darker (cherry becomes `#8a102d`). Nav links get the cherry underline (mint when the header is smoke, as in `states-desktop.png`).
 - Drink cards: the photo scales to 1.04 inside its frame and the name turns cherry.
 - Category tiles on the home page: the liquid in the glass rises a little.
 - Heart button: the outline turns cherry.
@@ -166,7 +166,7 @@ The four drink-type icons on the home page (martini, shot, coffee cup, tall glas
 - Footer on smoke: one slim row, about 90px high on desktop. Logo with the small Georgian name, links, and "University project. Drinks and photos from TheCocktailDB." It wraps onto more rows on small screens. On `index.html` only, add a second line with the photo credit (the licence requires it): "Bar photo: Roland Barrera, CC BY-SA 4.0, resized." Link the name to `https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg` and the licence to `https://creativecommons.org/licenses/by-sa/4.0`. Put the same credit in `README.md`.
 
 ### index.html
-1. Hero on mint: "Tonight we're pouring a Mojito", using the real drink of the day (use "an" before a vowel). Short text, "See the recipe" button, "Browse the full menu" link, and the poured glass on the right.
+1. Hero on mint: "Tonight we're pouring a Mojito", using the real drink of the day (use "an" before a vowel). It is picked by date from the 8 featured drinks, so every visitor sees the same drink on the same day. Short text, "See the recipe" button, "Browse the full menu" link, and the poured glass on the right.
 2. House favourites, 8 featured drinks in two parts. First, 4 large photo cards in one row, where the 2nd and 4th sit 72px lower (32px on phones, 2 per row): Cosmopolitan, Espresso Martini, Boulevardier, Aperol Spritz. They use the same card as the menu page. Below them, the other 4 like a printed menu: round photo, name, dotted line, price, and the first ingredients.
 3. "What are you in the mood for?" on smoke: four drawn glasses linking to `menu.html?category=Cocktail`, `?category=Shot`, `?category=Coffee%20%2F%20Tea` and `?type=non-alcoholic`.
 4. "Save your drinks, then book your table": photo `images/bar.jpg` on the left with a smoke "Opening hours" card overlapping its bottom right corner; heading, short text and button on the right.
@@ -177,20 +177,22 @@ No invented customer reviews and no invented statistics.
 - Title and search on mint. Below: category list on the left, 3-column grid of drinks on the right.
 - Only one filter is active at a time: a category, OR non-alcoholic, OR a search. The API cannot combine them.
 - Default category is Cocktail. Read `?category=` and `?type=` from the URL on load.
-- 9 drinks per page with page number buttons, sliced in JS.
+- 9 drinks per page with page number buttons, sliced in JS. Show all page numbers (up to 12) and "Next", and let them wrap onto more rows.
 - If the drink of the day is in the list, its card shows a cherry "Tonight's drink" label on the photo (compare the id with `drinkOfTheDay` in localStorage).
 - Card: square photo, heart button on the photo, name, price. Photo and name link to `drink.html?id=...`.
 
 ### drink.html
-- On mint: large photo with a thin 1.5px smoke outline behind it, moved 20px right and down (10px on phones), "Back to the menu", name, a list with type, glass, contains alcohol (Yes/No) and price, and "Save for my table". Once saved, the button says "Remove from my table".
+- On mint: large photo with a thin 1.5px smoke outline behind it, moved 20px right and down (10px on phones), "Back to the menu", name, a list with type, glass, contains alcohol (Yes/No, or "Optional" when the API says "Optional alcohol") and price, and "Save for my table". Once saved, the button says "Remove from my table".
 - On foam: the poured glass on the left, "How to make it" on the right as numbered steps. Split `strInstructions` into sentences.
-- "More cocktails": 4 others from the same category.
+- "More cocktails": 4 others from the same category. The heading follows the category, for example "More shots".
 - Missing or unknown id: friendly message with a link back to the menu.
 
 ### booking.html
 - Form on the left. "Drinks for your table" receipt on the right (`id="saved"`): photo, name, price, remove button, total, "You pay at the bar." Empty state: a short message and a link to the menu.
 - Fields, all required, in this order: date, time, guests, full name, phone, email, password, repeat password, "I am 18 or older" checkbox. The password is for the visitor's bar account.
-- On success, show a confirmation message with the booking details.
+- Times: 18:00 to 23:00, every 30 minutes, the same every day.
+- On success, a confirmation with the booking details and the chosen drinks replaces the form. Then `savedDrinks` is emptied.
+- When the visitor comes back, show "Your last booking" from `lastBooking`.
 
 ## API: TheCocktailDB
 
@@ -203,21 +205,20 @@ Base URL: `https://www.thecocktaildb.com/api/json/v1/1/` (the `1` is the public 
 | Non-alcoholic | `filter.php?a=Non_Alcoholic` |
 | Search by name | `search.php?s=` |
 | One drink, full details | `lookup.php?i=` |
-| Random drink | `random.php` |
 
 Behaviour I tested. The code must handle all of it:
 - **Empty results are not an empty array.** `search.php` and `lookup.php` return `{"drinks": null}`. `filter.php` can return `{"drinks": "no data found"}`, a string. Always check `Array.isArray(data.drinks)`.
 - **`filter.php` returns only** `idDrink`, `strDrink` and `strDrinkThumb`. Full details need `lookup.php`.
 - **Lists stop at 100 drinks** with the free key.
 - **Do not use the ingredient filter** (`filter.php?i=`). With the free key, Gin returned only one drink.
-- **Some drink names are vulgar.** Keep a `BLOCKED_WORDS` list in `api.js` and remove matching drinks from every result, including random and similar drinks. Match whole words so that "Cassis" is not blocked.
+- **Some drink names are vulgar.** Keep a `BLOCKED_WORDS` list in `api.js` and remove matching drinks from every result, including similar drinks. Match whole words so that "Cassis" is not blocked.
 - Ingredients are in `strIngredient1` to `strIngredient15`, measures in `strMeasure1` to `strMeasure15`. Loop until the ingredient is null. A measure can be null when its ingredient is not.
 - Smaller images: add `/small` (200px), `/medium` (350px) or `/large` (500px) to `strDrinkThumb`. Use `/medium` for cards.
 - There are no prices. Use `getPrice(id)`: `14 + (Number(id) % 8) * 2`, shown in ₾. It always gives the same price for the same drink.
 
 Featured drink ids: 11000 Mojito, 11007 Margarita, 11005 Dry Martini, 11008 Manhattan, 17196 Cosmopolitan, 17212 Espresso Martini, 178325 Aperol Spritz, 17251 Boulevardier. Load them with `Promise.all`.
 
-Every request: `async/await`, `try/catch`, check `response.ok`, and show a loading state, an error message with a "Try again" button, and an empty state. Put API text on the page with `textContent`, not `innerHTML`.
+Every request: `async/await`, `try/catch`, check `response.ok`, and show a loading state, an error message with a "Try again" button, and an empty state. Put API text on the page with `textContent`, not `innerHTML`. On mint areas, error text is smoke, not cherry. Real ingredients, steps and drink order may differ from the pictures: always show what the API returns.
 
 ## localStorage
 
@@ -239,8 +240,8 @@ Validate on blur and on submit. Show the message under the field, set `aria-inva
 | Phone | Remove spaces, then `/^(\+995)?5\d{8}$/` |
 | Password | `/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/` |
 | Confirm password | Same as password |
-| Date | Today or later (compare local dates, not UTC) |
-| Time | Chosen from the select |
+| Date | Today or later (compare local dates, not UTC). Not a Monday: "We're closed on Mondays" |
+| Time | Chosen from the select. If the date is today, the time must not have passed |
 | Guests | 1 to 10 |
 | 18+ | Checked |
 
@@ -259,6 +260,8 @@ Both password fields have a show/hide button with `type="button"`.
 ## Build phases
 
 Do one phase at a time. At the end of each: say what to check in the browser, explain the new code in simple words, then stop and wait for me.
+
+**Git:** never commit automatically. After a phase, wait until I check it and say it is OK, then commit and push. Do not add a "Co-Authored-By: Claude" line to commits in this project.
 
 1. **Base.** Folders, `.gitignore` with `design/`, four HTML pages with shared header and footer, fonts, CSS variables, burger menu, header change on scroll, cookie notice.
 2. **API and menu.** `js/api.js`, then `menu.html` with loading, error and empty states, filters, search, pagination, saving drinks. First confirm that one request works from the page in the browser.

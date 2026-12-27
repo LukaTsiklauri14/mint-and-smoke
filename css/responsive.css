@@ -1,0 +1,117 @@
+/* Media queries only, from the widest screen to the narrowest */
+
+/* ---------- 1024px and below ---------- */
+@media (max-width: 1024px) {
+  .site-nav {
+    gap: 22px;
+  }
+
+  .site-footer {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .footer-credit {
+    flex-basis: 100%;  /* the text gets its own row */
+  }
+}
+
+/* ---------- 768px and below: burger menu ---------- */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 96px;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  /* The logo and the X stay above the open panel */
+  .site-header .logo,
+  .burger {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Closed: the links are hidden */
+  .site-nav {
+    display: none;
+  }
+
+  /* Open: main.js adds the class "menu-open" to the body */
+  .menu-open {
+    overflow: hidden;  /* the page behind does not scroll */
+  }
+
+  .menu-open .site-header {
+    background: var(--smoke);
+    color: var(--foam);
+  }
+
+  .menu-open .site-nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: calc(var(--header-height) + 8px) var(--side) 24px;
+    overflow-y: auto;
+    background: var(--smoke);
+  }
+
+  .menu-open .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--mint);
+    font-family: "Caprasimo", serif;
+    font-size: 23px;
+    font-weight: 400;
+  }
+
+  .menu-open .nav-link:hover,
+  .menu-open .nav-link[aria-current="page"] {
+    border-color: transparent;
+  }
+
+  .menu-open .site-header .button {
+    width: 100%;
+    min-height: 60px;
+    margin-top: auto;  /* pushes the button to the bottom */
+    background: var(--cherry);
+    color: #ffffff;
+  }
+
+  .menu-open .nav-link:hover {
+    color: var(--foam);
+  }
+
+  .menu-open .site-header :focus-visible {
+    outline-color: var(--mint);
+  }
+
+  .page-title {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+}
+
+/* ---------- 480px and below ---------- */
+@media (max-width: 480px) {
+  .page-title {
+    padding-top: 24px;
+  }
+
+  .cookie-notice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- 320px ---------- */
+@media (max-width: 320px) {
+  h1 {
+    font-size: 40px;
+  }
+}

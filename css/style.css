@@ -1,0 +1,294 @@
+/* ---------- Variables ---------- */
+:root {
+  --mint: #bfe6d0;
+  --foam: #f7fbf8;
+  --smoke: #2b2a33;
+  --cherry: #b0183c;
+  --muted: #5a5966;
+
+  --side: clamp(20px, 6vw, 88px);  /* space on the left and right of every section */
+  --header-height: 100px;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* links like #saved stop below the fixed header, not under it */
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  padding-top: var(--header-height);  /* room for the fixed header */
+  background: var(--foam);
+  color: var(--smoke);
+  font-family: "Albert Sans", sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* Keeps the footer at the bottom on pages with little content */
+main {
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Caprasimo", serif;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(50px, 7.4vw, 106px);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+/* The hidden attribute always wins, even over display: flex */
+[hidden] {
+  display: none !important;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--smoke);
+  outline-offset: 3px;
+}
+
+.site-header.scrolled :focus-visible,
+.site-footer :focus-visible,
+.cookie-notice :focus-visible {
+  outline-color: var(--mint);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cherry);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: #8a102d;
+}
+
+.button-smoke {
+  min-height: 52px;
+  padding: 0 22px;
+  background: var(--smoke);
+  color: var(--foam);
+}
+
+.button-smoke:hover {
+  background: #15141a;
+}
+
+.button-mint,
+.site-header.scrolled .button-smoke {
+  background: var(--mint);
+  color: var(--smoke);
+}
+
+.button-mint:hover,
+.site-header.scrolled .button-smoke:hover {
+  background: #a0d4b7;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  font-family: "Caprasimo", serif;
+  font-size: 28px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px var(--side);
+  background: var(--mint);
+  transition: background-color 0.2s, color 0.2s, padding 0.2s;
+}
+
+/* main.js adds this class when the page is scrolled */
+.site-header.scrolled {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  background: var(--smoke);
+  color: var(--foam);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  padding-top: 3px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  border-color: var(--cherry);
+}
+
+.site-header.scrolled .nav-link:hover,
+.site-header.scrolled .nav-link[aria-current="page"] {
+  border-color: var(--mint);
+}
+
+/* The burger button is only shown at 768px and below (responsive.css) */
+.burger {
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.burger svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+/* Closed: show the three lines. Open: show the X. */
+.burger[aria-expanded="false"] .icon-close,
+.burger[aria-expanded="true"] .icon-lines {
+  display: none;
+}
+
+/* ---------- Page title on mint ---------- */
+.page-title {
+  padding: 48px var(--side) 64px;
+  background: var(--mint);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  min-height: 100px;
+  padding: 28px var(--side);
+  background: var(--smoke);
+  color: var(--foam);
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.footer-brand .logo {
+  font-size: 23px;
+}
+
+.footer-georgian {
+  color: var(--mint);
+  font-family: "Noto Serif Georgian", serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  font-weight: 600;
+}
+
+.footer-links a {
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--mint);
+}
+
+.footer-credit {
+  margin: 0;
+  color: #c0c2c5;
+  font-size: 16px;
+}
+
+/* ---------- Cookie notice ---------- */
+.cookie-notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;  /* below the header, so the open burger menu covers it */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px var(--side);
+  background: var(--smoke);
+  color: var(--foam);
+}
+
+.cookie-notice p {
+  margin: 0;
+}
+
+.cookie-notice .button {
+  min-height: 56px;
+}
+
+/* ---------- Less motion for visitors who ask for it ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
