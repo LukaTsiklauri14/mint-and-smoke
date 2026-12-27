@@ -39,7 +39,7 @@ css/responsive.css  Media queries only
 js/api.js           Every request to TheCocktailDB
 js/main.js          Shared: burger, header scroll, cookie notice, saved drinks helpers
 js/home.js  js/menu.js  js/drink.js  js/booking.js
-images/bar.jpg      The only photo I add myself. All drink photos come from the API
+images/bar.jpg      Already in the folder. All drink photos come from the API
 design/             Pictures of the finished design, for reference only (in .gitignore)
 ```
 
@@ -163,7 +163,7 @@ The four drink-type icons on the home page (martini, shot, coffee cup, tall glas
 - When the page is scrolled, the header stays at the top and changes from mint to smoke with foam text and a mint button, as in `states-desktop.png` (the graded extra JS feature).
 - Burger menu at 768px and below: opens a full-screen smoke panel. Links are Caprasimo at 23px in mint, listed at the top, each at least 48px high, with the "Book a table" button at the bottom. Closes with the X, with Escape and after clicking a link. The button uses `aria-expanded`, and the page behind does not scroll.
 - Cookie notice: smoke bar at the bottom with an "Accept" button. Hidden for good after Accept.
-- Footer on smoke: one slim row, about 90px high on desktop. Logo with the small Georgian name, links, and "University project. Drinks and photos from TheCocktailDB." It wraps onto more rows on small screens.
+- Footer on smoke: one slim row, about 90px high on desktop. Logo with the small Georgian name, links, and "University project. Drinks and photos from TheCocktailDB." It wraps onto more rows on small screens. On `index.html` only, add a second line with the photo credit (the licence requires it): "Bar photo: Roland Barrera, CC BY-SA 4.0, resized." Link the name to `https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg` and the licence to `https://creativecommons.org/licenses/by-sa/4.0`. Put the same credit in `README.md`.
 
 ### index.html
 1. Hero on mint: "Tonight we're pouring a Mojito", using the real drink of the day (use "an" before a vowel). Short text, "See the recipe" button, "Browse the full menu" link, and the poured glass on the right.
