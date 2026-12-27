@@ -90,7 +90,8 @@ function toggleSaved(drink) {
         savedDrinks.push({
             id: drink.idDrink,
             name: drink.strDrink,
-            thumb: drink.strDrinkThumb
+            thumb: drink.strDrinkThumb,
+            count: 1
         });
     }
 

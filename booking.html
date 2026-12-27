@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/responsive.css">
+    <script defer src="./js/api.js"></script>
     <script defer src="./js/main.js"></script>
+    <script defer src="./js/booking.js"></script>
 </head>
 <body>
     <!-- header -->
@@ -38,8 +40,262 @@
 
     <main>
         <section class="page-title">
-            <div class="container">
-                <h1>Book a table</h1>
+            <div class="container booking-top">
+                <div class="booking-top-text">
+                    <h1 id="booking-title">Book a table</h1>
+                    <p class="booking-info" id="booking-info">Choose your evening and your drinks. The first round is ready soon after you sit down.</p>
+                </div>
+                <img class="booking-photo" src="./images/bar.jpg" alt="The bar with red lights, bottles on the shelves and a row of stools">
+            </div>
+        </section>
+
+        <!-- form and saved drinks: js/booking.js checks the form and fills the drinks -->
+        <section class="booking">
+            <!-- 10% off for visitors who booked before: js/booking.js checks the email -->
+            <div class="container" id="coupon">
+                <div class="coupon">
+                    <div class="coupon-text">
+                        <h2>Booked with us before? Get 10% off</h2>
+                        <p id="coupon-info">Write the email from your last booking and your drinks cost 10% less.</p>
+                    </div>
+                    <button class="btn btn-smoke" id="coupon-btn" type="button">Get 10% off</button>
+                    <!-- hidden until the visitor clicks the button -->
+                    <form class="coupon-form" id="coupon-form" action="" novalidate>
+                        <label for="coupon-email">Email from your last booking</label>
+                        <div class="search-row">
+                            <input class="input-element" type="email" id="coupon-email" name="coupon-email" autocomplete="email">
+                            <button class="btn btn-smoke" type="submit">Check</button>
+                        </div>
+                        <p class="error-text" id="coupon-error"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container booking-element">
+                <!-- novalidate: we show our own error messages -->
+                <form class="booking-form" id="booking-form" action="" novalidate>
+                    <div class="form-element">
+                        <label for="date">Date</label>
+                        <input class="input-element" type="date" id="date" name="date">
+                        <p class="hint">Up to 2 weeks ahead, not on Mondays</p>
+                        <p class="error-text" id="date-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="time">Time</label>
+                        <select class="input-element" id="time" name="time">
+                            <option value="">Choose a time</option>
+                            <option value="18:00">18:00</option>
+                            <option value="18:30">18:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                            <option value="21:30">21:30</option>
+                            <option value="22:00">22:00</option>
+                            <option value="22:30">22:30</option>
+                            <option value="23:00">23:00</option>
+                        </select>
+                        <p class="error-text" id="time-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="guests">Guests</label>
+                        <select class="input-element" id="guests" name="guests">
+                            <option value="">Choose guests</option>
+                            <option value="1">1 guest</option>
+                            <option value="2">2 guests</option>
+                            <option value="3">3 guests</option>
+                            <option value="4">4 guests</option>
+                            <option value="5">5 guests</option>
+                            <option value="5+">5+ guests</option>
+                        </select>
+                        <p class="error-text" id="guests-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="name">Full name</label>
+                        <input class="input-element" type="text" id="name" name="name" autocomplete="name">
+                        <p class="error-text" id="name-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="phone">Phone</label>
+                        <input class="input-element" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="555 12 34 56">
+                        <p class="error-text" id="phone-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="email">Email</label>
+                        <input class="input-element" type="email" id="email" name="email" autocomplete="email">
+                        <p class="error-text" id="email-error"></p>
+                    </div>
+                    <div class="account-title">
+                        <h2>Create your bar account</h2>
+                        <p>Choose a password. Your account uses the email above.</p>
+                    </div>
+                    <div class="form-element">
+                        <label for="password">Password</label>
+                        <div class="password-box">
+                            <input class="input-element" type="password" id="password" name="password" autocomplete="new-password">
+                            <button class="show-btn" id="password-btn" type="button">Show</button>
+                        </div>
+                        <p class="hint">At least 8 characters, with a capital letter, a small letter and a number.</p>
+                        <p class="error-text" id="password-error"></p>
+                    </div>
+                    <div class="form-element">
+                        <label for="repeat">Repeat password</label>
+                        <div class="password-box">
+                            <input class="input-element" type="password" id="repeat" name="repeat" autocomplete="new-password">
+                            <button class="show-btn" id="repeat-btn" type="button">Show</button>
+                        </div>
+                        <p class="error-text" id="repeat-error"></p>
+                    </div>
+                    <div class="form-element check-element">
+                        <input class="check-input" type="checkbox" id="adult" name="adult">
+                        <label for="adult">I am 18 or older</label>
+                        <p class="error-text" id="adult-error"></p>
+                    </div>
+                    <button class="btn" type="submit">Book my table</button>
+                </form>
+
+                <!-- hidden until the table is booked: a ticket with two parts -->
+                <div class="confirmation" id="confirmation">
+                    <div class="ticket">
+                        <div class="ticket-main">
+                            <i class="fa-solid fa-check ticket-check"></i>
+                            <h2>Your table is booked</h2>
+                            <ul class="ticket-facts">
+                                <li><span class="ticket-label">Date</span><span class="ticket-value" id="ticket-date"></span></li>
+                                <li><span class="ticket-label">Time</span><span class="ticket-value" id="ticket-time"></span></li>
+                                <li><span class="ticket-label">Guests</span><span class="ticket-value" id="ticket-guests"></span></li>
+                            </ul>
+                            <ul class="ticket-contact">
+                                <li><i class="fa-solid fa-user"></i><span class="contact-label">Name:</span><span class="contact-value" id="ticket-name"></span></li>
+                                <li><i class="fa-solid fa-phone"></i><span class="contact-label">Phone:</span><span class="contact-value" id="ticket-phone"></span></li>
+                                <li><i class="fa-solid fa-envelope"></i><span class="contact-label">Email:</span><span class="contact-value" id="ticket-email"></span></li>
+                            </ul>
+                        </div>
+
+                        <div class="ticket-side">
+                            <h3>Your drinks</h3>
+                            <ul id="ticket-drinks"></ul>
+                            <p class="discount-line" id="ticket-discount"><span>10% off</span><span id="ticket-off"></span></p>
+                            <p class="receipt-total"><span>Total</span><span id="ticket-total"></span></p>
+                            <p>You pay at the bar.</p>
+                            <p class="ticket-bye">We are waiting for you!</p>
+                        </div>
+                    </div>
+
+                    <div class="confirmation-links">
+                        <a class="btn" href="menu.html">See the full menu</a>
+                        <a class="text-link" href="index.html">Back to the home page</a>
+                    </div>
+                </div>
+
+                <div class="booking-side" id="booking-side">
+                    <aside class="receipt" id="saved">
+                        <h2>Drinks for your table</h2>
+                        <div class="receipt-full" id="receipt-full">
+                            <ul class="receipt-list" id="receipt-list"></ul>
+                            <p class="discount-line" id="receipt-discount"><span>10% off</span><span id="receipt-off"></span></p>
+                            <p class="receipt-total"><span>Total</span><span id="receipt-total"></span></p>
+                            <p>You pay at the bar.</p>
+                            <a class="text-link" href="menu.html">Add more drinks</a>
+                        </div>
+                        <div class="receipt-empty" id="receipt-empty">
+                            <p>You have no saved drinks yet. Tap the heart on any drink you like.</p>
+                            <a class="text-link" href="menu.html">Go to the menu</a>
+                        </div>
+                    </aside>
+
+                    <aside class="hours hours-side">
+                        <h2 class="hours-title">Opening hours</h2>
+                        <ul>
+                            <li><span class="hours-day">Tuesday to Thursday</span><span>18:00 to 00:00</span></li>
+                            <li><span class="hours-day">Friday to Sunday</span><span>18:00 to 02:00</span></li>
+                            <li><span class="hours-day">Monday</span><span>Closed</span></li>
+                        </ul>
+                        <p class="hours-text">You can also come without a booking.</p>
+                    </aside>
+
+                    <!-- hidden until there is a booking in localStorage -->
+                    <aside class="last-booking" id="last-booking">
+                        <h2>Your last booking</h2>
+                        <div class="last-body">
+                            <p class="last-date" id="last-date"></p>
+                            <ul class="last-facts">
+                                <li><i class="fa-solid fa-clock"></i><span id="last-time"></span></li>
+                                <li><i class="fa-solid fa-user-group"></i><span id="last-guests"></span></li>
+                                <li><i class="fa-solid fa-envelope"></i><span id="last-email"></span></li>
+                            </ul>
+                            <!-- hidden if the booking had no drinks -->
+                            <div class="last-order" id="last-order">
+                                <ul id="last-drinks"></ul>
+                                <p class="discount-line" id="last-discount"><span>10% off</span><span id="last-off"></span></p>
+                                <p class="last-total"><span>Total</span><span id="last-total"></span></p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- questions: js/booking.js opens and closes the answers -->
+        <section class="faq">
+            <div class="container faq-element">
+                <div class="faq-side">
+                    <h2>Good to know</h2>
+                    <p class="faq-text">Still choosing? Click a glass and find a drink for your table.</p>
+                    <!-- the same glasses as on the home page -->
+                    <ul class="faq-drinks">
+                        <li>
+                            <a class="mood-link" href="menu.html?category=Cocktail">
+                                <div class="mood-picture">
+                                    <img class="mood-liquid liquid-martini" src="./images/mood-martini-liquid.svg" alt="">
+                                    <img class="mood-glass" src="./images/mood-martini.svg" alt="">
+                                </div>
+                                Cocktails
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mood-link" href="menu.html?category=Shot">
+                                <div class="mood-picture">
+                                    <img class="mood-liquid" src="./images/mood-shot-liquid.svg" alt="">
+                                    <img class="mood-glass" src="./images/mood-shot.svg" alt="">
+                                </div>
+                                Shots
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mood-link" href="menu.html?type=non-alcoholic">
+                                <div class="mood-picture">
+                                    <img class="mood-liquid" src="./images/mood-tall-liquid.svg" alt="">
+                                    <img class="mood-glass" src="./images/mood-tall.svg" alt="">
+                                </div>
+                                Non-alcoholic
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <ul class="faq-list">
+                    <li class="faq-item faq-open">
+                        <h3><button class="faq-btn" type="button">Can I come without a booking?<i class="fa-solid fa-plus"></i></button></h3>
+                        <p class="faq-answer">Yes. We always keep some places at the bar free. On Friday and Saturday it is better to book.</p>
+                    </li>
+                    <li class="faq-item">
+                        <h3><button class="faq-btn" type="button">What if we are more than 5 people?<i class="fa-solid fa-plus"></i></button></h3>
+                        <p class="faq-answer">Choose “5+ guests” in the form. We put tables together for bigger groups.</p>
+                    </li>
+                    <li class="faq-item">
+                        <h3><button class="faq-btn" type="button">Do I have to choose my drinks now?<i class="fa-solid fa-plus"></i></button></h3>
+                        <p class="faq-answer">No. You can book without drinks and order at the bar. Saved drinks only make the first round faster.</p>
+                    </li>
+                    <li class="faq-item">
+                        <h3><button class="faq-btn" type="button">When do I pay?<i class="fa-solid fa-plus"></i></button></h3>
+                        <p class="faq-answer">At the bar, after your drinks. You pay nothing on this website.</p>
+                    </li>
+                    <li class="faq-item">
+                        <h3><button class="faq-btn" type="button">Do you have drinks without alcohol?<i class="fa-solid fa-plus"></i></button></h3>
+                        <p class="faq-answer">Yes. Open the menu and click “Non-alcoholic” to see all of them.</p>
+                    </li>
+                </ul>
             </div>
         </section>
     </main>
@@ -61,7 +317,9 @@
             </nav>
 
             <div class="footer-credit">
+                <p>Open Tuesday to Sunday from 18:00.</p>
                 <p>University project. Drinks and photos from TheCocktailDB.</p>
+                <p>Bar photo: <a href="https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg">Roland Barrera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, resized.</p>
             </div>
         </div>
     </footer>

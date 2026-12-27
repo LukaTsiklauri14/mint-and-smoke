@@ -35,7 +35,9 @@ Needed for the assignment but not in the lessons. Use only the simplest form, wi
 - `new URLSearchParams(window.location.search).get('id')`
 - `encodeURIComponent`, `Array.isArray`, `Number`, `Math.ceil`, `Date`
 - Regex with `.test()`: name, email and phone, one short pattern each. Password: four small checks (`length`, `/[a-z]/`, `/[A-Z]/`, `/[0-9]/`), not one long pattern.
-- Show/hide password: change `input.type` between `password` and `text`.
+- Show/hide password: change `input.type` between `password` and `text`. The button has the text "Show" / "Hide", as in the pictures.
+- `replaceAll` to remove the spaces from the phone number.
+- `toFixed(2)` for a price with a discount, like 50.40.
 
 Do not use: async/await, try/catch, destructuring, spread, optional chaining, `reduce`, `some`, `every`, `Promise.all`, `replaceChildren`, `closest`, `dataset`, `inert`, `matchMedia`, `history`, `pageshow`, classes, modules, functions that return functions, chained or nested ternaries.
 
@@ -193,7 +195,7 @@ The four drink-type icons on the home page (martini, shot, coffee cup, tall glas
 - When the page is scrolled, the header stays at the top and changes from mint to smoke with foam text and a mint button, as in `states-desktop.png` (the graded extra JS feature).
 - Burger menu at 768px and below: opens a full-screen smoke panel. Links are Caprasimo at 23px in mint, listed at the top, each at least 48px high, with the "Book a table" button at the bottom. Closes with the X and after clicking a link. `js/main.js` only adds or removes the class `menu-open` on `body`, the rest is CSS. The page behind does not scroll.
 - Cookie notice: smoke bar at the bottom with an "Accept" button. Hidden for good after Accept.
-- Footer on smoke: one slim row, about 90px high on desktop. Logo with the small Georgian name, links, and "University project. Drinks and photos from TheCocktailDB." It wraps onto more rows on small screens. On `index.html` only, add a second line with the photo credit (the licence requires it): "Bar photo: Roland Barrera, CC BY-SA 4.0, resized." Link the name to `https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg` and the licence to `https://creativecommons.org/licenses/by-sa/4.0`. Put the same credit in `README.md`.
+- Footer on smoke: one slim row, about 90px high on desktop. Logo with the small Georgian name, links, and "University project. Drinks and photos from TheCocktailDB." It wraps onto more rows on small screens. On `index.html` and `booking.html` only, add a line with the photo credit (the licence requires it): "Bar photo: Roland Barrera, CC BY-SA 4.0, resized." Link the name to `https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg` and the licence to `https://creativecommons.org/licenses/by-sa/4.0`. Put the same credit in `README.md`.
 
 ### index.html
 1. Hero on mint: "Tonight we're pouring a Mojito", using the real drink of the day (use "an" before a vowel). It is `tonightId` in `js/main.js`, picked by the day of the month from the 8 featured drinks, so every visitor sees the same drink on the same day. Short text, "See the recipe" button, "Browse the full menu" link, and the poured glass on the right.
@@ -218,11 +220,14 @@ No invented customer reviews and no invented statistics.
 - Missing or unknown id: friendly message with a link back to the menu.
 
 ### booking.html
-- Form on the left. "Drinks for your table" receipt on the right (`id="saved"`): photo, name, price, remove button, total, "You pay at the bar." Empty state: a short message and a link to the menu.
-- Fields, all required, in this order: date, time, guests, full name, phone, email, password, repeat password, "I am 18 or older" checkbox. The password is for the visitor's bar account.
+- Form on the left. "Drinks for your table" receipt on the right (`id="saved"`): photo, name, remove button, minus / number / plus to choose 1 to 10 glasses, price of all the glasses, total, "You pay at the bar." Empty state: a short message and a link to the menu.
+- Fields, all required, in this order: date, time, guests, full name, phone, email, password, repeat password, "I am 18 or older" checkbox. The password is for the visitor's bar account, so the heading "Create your bar account" stands above the two password fields.
 - Times: 18:00 to 23:00, every 30 minutes, the same every day.
-- On success, a confirmation with the booking details and the chosen drinks replaces the form. Then `savedDrinks` is emptied.
-- When the visitor comes back, show "Your last booking" from `lastBooking`.
+- On success, a ticket with the booking details and the chosen drinks replaces the form, and the title becomes "See you on Friday" (or "See you tonight"). The ticket has a smoke part, a mint part and a dashed tear line with half circles. Then `savedDrinks` is emptied.
+- When the visitor comes back, show "Your last booking" from `lastBooking`: a small ticket with a mint title, the date in cherry, time, guests and email with icons, the drinks and the total.
+- 10% off for visitors who booked before: a coupon with a dashed cherry border above the form. The button opens a small email form. If the email is the same as in `lastBooking`, `discount` becomes `"true"` and `showTotal` takes 10% off in the receipt, the ticket and the last booking. One discount is for one booking. It never checks a password, because we never save it.
+- Added after looking at real bar websites: `images/bar.jpg` next to the title (so the photo credit is in this footer too), an "Opening hours" card under the receipt, and "Good to know" on smoke: 5 questions that open on click (class `faq-open`). Under the title, three glasses from the home page link to the menu (hidden at 768px and below).
+- `menu.html` and `drink.html` end with a mint band: "Found something you like?" and "Book a table". All footers show "Open Tuesday to Sunday from 18:00."
 
 ## API: TheCocktailDB
 
@@ -256,8 +261,9 @@ Every request: `getData(path)` or `getDrinks(path)` with `.then` and `.catch`, c
 | Key | Value |
 |---|---|
 | `cookiesAccepted` | `"true"` after the visitor clicks Accept |
-| `savedDrinks` | JSON array of `{ id, name, thumb }` |
+| `savedDrinks` | JSON array of `{ id, name, thumb, count }`. Old ones have no `count`, so use `getCount(item)`. The number in the header counts different drinks, not glasses |
 | `lastBooking` | Booking details. **Never store the password** |
+| `discount` | `"true"` after the right email in the coupon, `"false"` again after the booking |
 
 ## Validation rules
 
@@ -270,12 +276,12 @@ Validate on blur and on submit. Show the message under the field, add an error c
 | Phone | Remove spaces, then `/^(\+995)?5\d{8}$/` |
 | Password | Four small checks: `length` at least 8, `/[a-z]/`, `/[A-Z]/`, `/[0-9]/` |
 | Confirm password | Same as password |
-| Date | Today or later (compare local dates, not UTC). Not a Monday: "We're closed on Mondays" |
+| Date | From today to 14 days ahead (compare local dates, not UTC). Not a Monday: "We're closed on Mondays" |
 | Time | Chosen from the select. If the date is today, the time must not have passed |
-| Guests | 1 to 10 |
+| Guests | 1, 2, 3, 4, 5 or "5+" |
 | 18+ | Checked |
 
-Both password fields have a show/hide button with `type="button"`.
+Both password fields have a show/hide button with `type="button"`. A click on one of them changes both fields.
 
 ## Responsive
 

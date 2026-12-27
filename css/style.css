@@ -41,7 +41,8 @@ a {
     color: inherit;
 }
 button,
-input {
+input,
+select {
     font-family: "Albert Sans", sans-serif;
     font-size: 18px;
 }
@@ -766,6 +767,11 @@ label {
     width: 192px;
     font-weight: 700;
 }
+.hours-text {
+    margin-top: 14px;
+    color: #c0c2c5;
+    font-size: 17px;
+}
 .visit-text {
     width: 40.5%;
 }
@@ -862,6 +868,542 @@ label {
     margin: 24px 0;
 }
 
+/* the band at the end of the menu page and the drink page */
+.book-band {
+    padding: 56px 0;
+    background-color: #bfe6d0;
+}
+.book-band-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+/* booking page: title with the photo of the bar */
+.booking-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.booking-top-text {
+    width: 56%;
+}
+/* booking.js adds this class after the booking, "Wednesday" is a long word */
+.booking-top .long-name {
+    font-size: 76px;
+}
+.booking-info {
+    max-width: 520px;
+    margin-top: 24px;
+    font-size: 20px;
+}
+.booking-photo {
+    display: block;
+    width: 37.4%;
+    height: 280px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* booking page */
+.booking {
+    padding: 64px 0 80px;
+}
+/* 10% off: the dashed line looks like a coupon that you cut out */
+.coupon {
+    margin-bottom: 48px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 32px;
+    border: 2px dashed #b0183c;
+    border-radius: 6px;
+}
+.coupon-text h2 {
+    margin-bottom: 6px;
+    color: #b0183c;
+    font-size: 28px;
+}
+.coupon-form {
+    display: none;
+    width: 460px;
+}
+.coupon-form .error-text {
+    margin-bottom: 0;
+}
+/* the line above the total, hidden without a discount */
+.discount-line {
+    display: none;
+    justify-content: space-between;
+    margin-top: 16px;
+    color: #2b2a33;
+    font-weight: 700;
+}
+.booking-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.booking-form {
+    width: 56%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.form-element {
+    width: 48.3%;
+}
+/* the heading above the passwords takes the whole row */
+.account-title {
+    width: 100%;
+    margin: 12px 0 20px;
+    padding-top: 24px;
+    border-top: 2px solid #2b2a33;
+}
+.account-title h2 {
+    margin-bottom: 6px;
+    font-size: 28px;
+}
+.form-element label {
+    display: block;
+    margin-bottom: 9px;
+}
+/* the empty message keeps its space, so the form does not jump when an error comes */
+.error-text {
+    min-height: 25px;
+    margin: 4px 0 12px;
+    color: #b0183c;
+    font-size: 16px;
+    font-weight: 700;
+}
+#password-error {
+    min-height: 50px;
+}
+/* the grey text that always stays under the field */
+.hint {
+    margin-top: 4px;
+    color: #5a5966;
+    font-size: 16px;
+}
+.hint + .error-text {
+    margin-top: 0;
+}
+.input-error {
+    border-color: #b0183c;
+}
+.password-box {
+    position: relative;
+}
+.password-box .input-element {
+    /* the text does not go under the button */
+    padding-right: 80px;
+}
+.show-btn {
+    height: 52px;
+    padding: 0 16px;
+    background-color: transparent;
+    color: #2b2a33;
+    font-weight: 700;
+    text-decoration: underline;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transition: all 0.2s;
+}
+.show-btn:hover {
+    color: #b0183c;
+}
+.show-btn:focus-visible {
+    outline-offset: -5px;
+}
+.check-element {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.check-input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #b0183c;
+}
+.check-element label {
+    margin: 0;
+    padding: 8px 16px;
+    font-weight: 400;
+}
+.check-element .error-text {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* booking page: drinks for your table */
+.booking-side {
+    width: 37.4%;
+}
+.receipt {
+    padding: 34px 34px 62px;
+    background-color: #bfe6d0;
+    /* light triangles along the bottom look like torn paper */
+    background-image: url("../images/zigzag.svg");
+    background-repeat: repeat-x;
+    background-position: left bottom;
+}
+.receipt h2 {
+    margin-bottom: 16px;
+    font-size: 35px;
+}
+.receipt-row {
+    display: flex;
+    align-items: center;
+    column-gap: 14px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.receipt-image {
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+.receipt-name {
+    /* takes the free space, so the prices stand on the right */
+    flex: 1;
+    overflow-wrap: anywhere;
+    transition: all 0.2s;
+}
+.receipt-name:hover {
+    text-decoration: underline;
+}
+.receipt-price {
+    white-space: nowrap;
+}
+.remove-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #2b2a33;
+    font-size: 22px;
+    transition: all 0.2s;
+}
+.remove-btn:hover {
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+/* how many glasses: the second line of a drink */
+.receipt-list .receipt-row {
+    flex-wrap: wrap;
+}
+.counter {
+    width: 100%;
+    padding-left: 74px;
+    display: flex;
+    align-items: center;
+}
+.count-btn {
+    width: 44px;
+    height: 44px;
+    border: 2px solid #2b2a33;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #2b2a33;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+.count-btn:hover {
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+/* 1 is the smallest number and 10 is the biggest */
+.count-btn:disabled {
+    background-color: transparent;
+    color: #2b2a33;
+    opacity: 0.35;
+    cursor: default;
+}
+.count-number {
+    width: 40px;
+    text-align: center;
+}
+/* pushes the price to the right */
+.counter .receipt-price {
+    margin-left: auto;
+}
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px solid #2b2a33;
+    font-size: 24px;
+    font-weight: 700;
+}
+.receipt .text-link {
+    margin-top: 18px;
+}
+
+/* the same dark card as on the home page, but under the drinks */
+.hours-side {
+    margin-top: 24px;
+    position: static;
+}
+
+/* booking page: questions */
+.faq {
+    padding: 72px 0;
+    /* the footer has the same colour, so a thin line is between them */
+    border-bottom: 1px solid #5a5966;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+.faq :focus-visible {
+    outline-color: #bfe6d0;
+}
+.faq-element {
+    display: flex;
+    justify-content: space-between;
+}
+.faq-side {
+    width: 36%;
+}
+.faq-text {
+    margin: 16px 0 36px;
+    color: #c0c2c5;
+}
+.faq-drinks {
+    display: flex;
+    justify-content: space-between;
+}
+.faq-drinks li {
+    width: 30%;
+}
+.faq-drinks .mood-link {
+    font-size: 18px;
+}
+.faq-drinks .mood-picture {
+    width: 100%;
+    margin-bottom: 12px;
+}
+.faq-list {
+    width: 60%;
+}
+.faq-item {
+    border-bottom: 1px solid #5a5966;
+}
+.faq-btn {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 20px;
+    background-color: transparent;
+    color: #f7fbf8;
+    font-size: 21px;
+    font-weight: 700;
+    text-align: left;
+    transition: all 0.2s;
+}
+.faq-btn:hover {
+    color: #bfe6d0;
+}
+.faq-btn i {
+    color: #bfe6d0;
+    transition: all 0.2s;
+}
+/* the answers are hidden until the visitor clicks the question */
+.faq-answer {
+    display: none;
+    padding: 0 48px 20px 0;
+}
+.faq-open .faq-answer {
+    display: block;
+}
+/* the plus turns and becomes an X */
+.faq-open .faq-btn i {
+    transform: rotate(45deg);
+}
+
+/* booking page: hidden parts, booking.js shows them */
+.confirmation {
+    display: none;
+    width: 100%;
+}
+.ticket {
+    display: flex;
+    border-radius: 6px;
+    /* cuts the half circles that go outside */
+    overflow: hidden;
+}
+.ticket-main {
+    width: 62%;
+    padding: 48px;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+.ticket-check {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background-color: #bfe6d0;
+    color: #2b2a33;
+    font-size: 26px;
+    line-height: 56px;
+    text-align: center;
+}
+.ticket-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 48px;
+    margin: 36px 0;
+}
+.ticket-label {
+    display: block;
+    color: #c0c2c5;
+}
+.ticket-value {
+    color: #bfe6d0;
+    font-family: "Caprasimo", serif;
+    font-size: 40px;
+    line-height: 1.2;
+}
+/* name, phone and email: an icon, a label and the value */
+.ticket-contact li {
+    display: flex;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid #5a5966;
+}
+.ticket-contact i {
+    width: 32px;
+    min-width: 32px;
+    color: #bfe6d0;
+}
+.contact-label {
+    width: 80px;
+    min-width: 80px;
+    color: #c0c2c5;
+}
+.contact-value {
+    min-width: 0;
+    font-family: "Caprasimo", serif;
+    font-size: 22px;
+    line-height: 1.3;
+    /* a long email may break */
+    overflow-wrap: anywhere;
+}
+/* the part with the drinks, the dotted line is where a ticket is torn */
+.ticket-side {
+    width: 38%;
+    padding: 48px 40px;
+    border-left: 3px dashed #2b2a33;
+    background-color: #bfe6d0;
+    position: relative;
+}
+/* two half circles at the ends of the line */
+.ticket-side::before,
+.ticket-side::after {
+    content: "";
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f7fbf8;
+    position: absolute;
+    left: -20px;
+}
+.ticket-side::before {
+    top: -18px;
+}
+.ticket-side::after {
+    bottom: -18px;
+}
+.ticket-side h3 {
+    margin-bottom: 20px;
+    font-size: 23px;
+    font-weight: 700;
+}
+/* the last words on the ticket */
+.ticket-bye {
+    margin-top: 20px;
+    font-family: "Caprasimo", serif;
+    font-size: 26px;
+    line-height: 1.2;
+}
+.confirmation-links {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+}
+/* the last booking looks like a small ticket */
+.last-booking {
+    display: none;
+    margin-top: 24px;
+    border: 2px solid #2b2a33;
+    border-radius: 6px;
+}
+.last-booking h2 {
+    padding: 16px 32px;
+    border-bottom: 2px dashed #2b2a33;
+    background-color: #bfe6d0;
+    font-size: 26px;
+}
+.last-body {
+    padding: 24px 32px;
+}
+.last-date {
+    color: #b0183c;
+    font-family: "Caprasimo", serif;
+    font-size: 30px;
+    line-height: 1.2;
+}
+.last-facts {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-weight: 700;
+}
+.last-facts li {
+    /* a long email may break */
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.last-facts i {
+    margin-right: 10px;
+}
+.last-order {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #2b2a33;
+}
+.last-order li,
+.last-total {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 16px;
+}
+.last-order li {
+    margin-bottom: 8px;
+}
+.last-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.last-total {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
 /* footer */
 .footer-main {
     padding: 28px 0;

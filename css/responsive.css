@@ -64,6 +64,30 @@
         width: 100%;
     }
 
+    /* booking page: one field in a row */
+    .form-element {
+        width: 100%;
+    }
+    .receipt {
+        padding: 28px 20px 62px;
+    }
+    .last-booking h2,
+    .last-body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .counter {
+        padding-left: 0;
+        margin-top: 10px;
+    }
+    /* the hours may go under the day if there is no space */
+    .hours-side {
+        padding: 28px 20px;
+    }
+    .hours-side li {
+        flex-wrap: wrap;
+    }
+
     /* the footer text gets its own row */
     .footer-main {
         padding: 35px 0;
@@ -234,6 +258,80 @@
         right: 0;
     }
 
+    /* booking page: the photo goes under the title, the drinks go under the form */
+    .booking-top {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 28px;
+    }
+    .booking-top-text,
+    .booking-photo {
+        width: 100%;
+    }
+    .booking-top .long-name {
+        font-size: 57px;
+    }
+    .booking-info {
+        margin-top: 16px;
+    }
+    .faq {
+        padding: 56px 0;
+    }
+    .faq-element {
+        flex-direction: column;
+        row-gap: 20px;
+    }
+    .faq-side,
+    .faq-list {
+        width: 100%;
+    }
+    /* there is no empty space here, so the glasses are not needed */
+    .faq-text,
+    .faq-drinks {
+        display: none;
+    }
+    .booking {
+        padding: 40px 0 64px;
+    }
+    .coupon {
+        padding: 24px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .coupon-form {
+        width: 100%;
+    }
+    .booking-element {
+        flex-direction: column;
+        row-gap: 48px;
+    }
+    .booking-form,
+    .booking-side {
+        width: 100%;
+    }
+    /* the drinks go under the details, so the line and the half circles turn */
+    .ticket {
+        flex-direction: column;
+    }
+    .ticket-main,
+    .ticket-side {
+        width: 100%;
+        padding: 36px 24px;
+    }
+    .ticket-side {
+        border-left: none;
+        border-top: 3px dashed #2b2a33;
+    }
+    .ticket-side::before,
+    .ticket-side::after {
+        top: -20px;
+        left: -18px;
+    }
+    .ticket-side::after {
+        left: auto;
+        right: -18px;
+    }
+
     /* drink page: everything in one column */
     .drink-element {
         flex-direction: column;
@@ -312,6 +410,24 @@
         width: 156px;
     }
 
+    /* booking page */
+    .booking-photo {
+        height: 180px;
+    }
+    .booking-top .long-name {
+        font-size: 50px;
+    }
+    .faq-btn {
+        font-size: 19px;
+    }
+    .faq-answer {
+        padding-right: 0;
+    }
+    .book-band-element {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     /* smaller glass */
     .glass {
         width: 144px;
@@ -366,6 +482,22 @@
     .hero-text .long-name,
     .drink-info .long-name {
         font-size: 36px;
+    }
+    .booking-top .long-name {
+        font-size: 40px;
+    }
+    .contact-label {
+        width: 62px;
+        min-width: 62px;
+    }
+    .contact-value {
+        font-size: 19px;
+    }
+    .receipt {
+        padding: 24px 16px 62px;
+    }
+    .receipt-row {
+        column-gap: 10px;
     }
     .fact-name {
         width: 165px;
