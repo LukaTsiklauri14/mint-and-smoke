@@ -1,181 +1,223 @@
-// Menu page: category filter, search, page numbers.
+// Menu page: filters, search and page numbers.
 
-const DRINKS_PER_PAGE = 9;
+let drinksPerPage = 9;
 
-// The order of the categories in the list, and the heading for each one
-const CATEGORY_TITLES = {
-  'Cocktail': 'Cocktails',
-  'Ordinary Drink': 'Ordinary drinks',
-  'Punch / Party Drink': 'Punches and party drinks',
-  'Shake': 'Shakes',
-  'Shot': 'Shots',
-  'Coffee / Tea': 'Coffee and tea',
-  'Cocoa': 'Cocoa',
-  'Beer': 'Beer drinks',
-  'Soft Drink': 'Soft drinks',
-  'Homemade Liqueur': 'Homemade liqueurs',
-  'Other / Unknown': 'Other drinks'
-};
+// The order of the filter buttons, and the title above the drinks.
+let categories = [
+    { name: 'Cocktail', title: 'Cocktails' },
+    { name: 'Ordinary Drink', title: 'Ordinary drinks' },
+    { name: 'Punch / Party Drink', title: 'Punches and party drinks' },
+    { name: 'Shake', title: 'Shakes' },
+    { name: 'Shot', title: 'Shots' },
+    { name: 'Coffee / Tea', title: 'Coffee and tea' },
+    { name: 'Cocoa', title: 'Cocoa' },
+    { name: 'Beer', title: 'Beer drinks' },
+    { name: 'Soft Drink', title: 'Soft drinks' },
+    { name: 'Homemade Liqueur', title: 'Homemade liqueurs' },
+    { name: 'Other / Unknown', title: 'Mixed drinks' }
+];
 
-const searchForm = document.querySelector('#search-form');
-const searchField = document.querySelector('#search');
-const filtersBox = document.querySelector('#filters');
-const listTitle = document.querySelector('#list-title');
-const statusBox = document.querySelector('#status');
-const drinksBox = document.querySelector('#drinks');
-const pagesBox = document.querySelector('#pages');
+let searchForm = document.getElementById('search-form');
+let searchInput = document.getElementById('search');
+let filtersBox = document.getElementById('filters');
+let listTitle = document.getElementById('list-title');
+let messageBox = document.getElementById('message');
+let drinksBox = document.getElementById('drinks');
+let pagesBox = document.getElementById('pages');
 
-// Only one filter is active at a time. It has a kind and a value, for example:
-// { kind: 'category', value: 'Shot' }, { kind: 'type', value: 'non-alcoholic' }
-// or { kind: 'search', value: 'mojito' }
-let filter = readFilterFromUrl();
-let drinks = [];      // all drinks for the active filter
-let currentPage = 1;
+// Only one filter is active: 'category', 'type' or 'search'.
+let filterKind = 'category';
+let filterValue = 'Cocktail';
 
-// ---------- Filter ----------
+// All the drinks of the active filter.
+let allDrinks = [];
 
-function readFilterFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('search')) return { kind: 'search', value: params.get('search') };
-  if (params.get('type') === 'non-alcoholic') return { kind: 'type', value: 'non-alcoholic' };
-  return { kind: 'category', value: params.get('category') || 'Cocktail' };
+// ---------- Filter from the address ----------
+
+// Reads the address once, for example menu.html?category=Shot
+let params = new URLSearchParams(window.location.search);
+
+if (params.get('type') === 'non-alcoholic') {
+    filterKind = 'type';
+    filterValue = 'Non-alcoholic';
+} else if (params.get('category')) {
+    filterValue = params.get('category');
 }
+
+// ---------- Active filter ----------
 
 function setFilter(kind, value) {
-  filter = { kind: kind, value: value };
-  // Keep the filter in the address, so it survives a refresh and the Back button
-  history.replaceState(null, '', `menu.html?${kind}=${encodeURIComponent(value)}`);
-  loadDrinks();
-}
-
-function getTitle() {
-  if (filter.kind === 'search') return `Results for “${filter.value}”`;
-  if (filter.kind === 'type') return 'Non-alcoholic drinks';
-  return CATEGORY_TITLES[filter.value] || filter.value;
-}
-
-function requestFilteredDrinks() {
-  if (filter.kind === 'search') return searchDrinks(filter.value);
-  if (filter.kind === 'type') return getNonAlcoholicDrinks();
-  return getDrinksByCategory(filter.value);
-}
-
-// ---------- Category buttons ----------
-
-async function loadCategories() {
-  showMessage(filtersBox, 'Loading…');
-  try {
-    const categories = await getCategories();
-    const order = Object.keys(CATEGORY_TITLES);
-    categories.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-
-    filtersBox.replaceChildren();
-    categories.forEach(category => addFilterButton(category, 'category', category));
-    addFilterButton('Non-alcoholic', 'type', 'non-alcoholic');
+    filterKind = kind;
+    filterValue = value;
     markActiveFilter();
-  } catch (error) {
-    showMessage(filtersBox, 'The types did not load.', loadCategories);
-  }
+    loadDrinks();
 }
 
-function addFilterButton(text, kind, value) {
-  const button = createElement('button', 'filter', text);
-  button.type = 'button';
-  button.dataset.value = value;
-  button.addEventListener('click', () => {
-    searchField.value = '';
-    setFilter(kind, value);
-  });
-  filtersBox.append(button);
+// The address of the request for the active filter.
+function getPath() {
+    // encodeURIComponent makes spaces and "/" safe inside an address
+    if (filterKind === 'search') {
+        return 'search.php?s=' + encodeURIComponent(filterValue);
+    } else if (filterKind === 'type') {
+        return 'filter.php?a=Non_Alcoholic';
+    } else {
+        return 'filter.php?c=' + encodeURIComponent(filterValue);
+    }
 }
 
+// The title above the drinks.
+function getTitle() {
+    if (filterKind === 'search') {
+        return `Results for “${filterValue}”`;
+    }
+    if (filterKind === 'type') {
+        return 'Non-alcoholic drinks';
+    }
+    for (let item of categories) {
+        if (item.name === filterValue) {
+            return item.title;
+        }
+    }
+    return filterValue;
+}
+
+// ---------- Filter buttons ----------
+
+function loadCategories() {
+    showMessage(filtersBox, 'Loading…');
+
+    getData('list.php?c=list').then(function (list) {
+        // [{ strCategory: 'Beer' }, ...] becomes ['Beer', ...]
+        let names = list.map((item) => item.strCategory);
+
+        filtersBox.innerHTML = "";
+        categories.forEach(function (item) {
+            if (names.includes(item.name)) {
+                addFilterButton('category', item.name);
+            }
+        });
+        addFilterButton('type', 'Non-alcoholic');
+        markActiveFilter();
+    }).catch(function (error) {
+        console.log(error);
+        showError(filtersBox, 'The types did not load.', loadCategories);
+    });
+}
+
+function addFilterButton(kind, value) {
+    let button = document.createElement('button');
+    button.classList.add('filter-btn');
+    button.textContent = value;
+    button.addEventListener('click', function () {
+        searchInput.value = "";
+        setFilter(kind, value);
+    });
+    filtersBox.appendChild(button);
+}
+
+// The active button is mint. After a search no button is active.
 function markActiveFilter() {
-  filtersBox.querySelectorAll('.filter').forEach(button => {
-    const isActive = filter.kind !== 'search' && button.dataset.value === filter.value;
-    button.setAttribute('aria-pressed', isActive);
-    // On phones the row scrolls sideways, so bring the active button into view
-    if (isActive) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  });
+    document.querySelectorAll('.filter-btn').forEach(function (button) {
+        if (filterKind !== 'search' && button.textContent === filterValue) {
+            button.classList.add('filter-active');
+        } else {
+            button.classList.remove('filter-active');
+        }
+    });
 }
 
 // ---------- Drinks ----------
 
-async function loadDrinks() {
-  const startedWith = filter;
+function loadDrinks() {
+    let path = getPath();
 
-  listTitle.textContent = getTitle();
-  markActiveFilter();
-  drinksBox.replaceChildren();
-  pagesBox.replaceChildren();
-  showMessage(statusBox, 'Loading drinks…');
+    listTitle.textContent = getTitle();
+    drinksBox.innerHTML = "";
+    pagesBox.innerHTML = "";
+    showMessage(messageBox, 'Loading drinks…');
 
-  try {
-    const result = await requestFilteredDrinks();
-    // The visitor chose another filter while we were waiting: ignore this old answer
-    if (filter !== startedWith) return;
+    getDrinks(path).then(function (result) {
+        // the visitor already picked another filter, so this answer is old
+        if (path !== getPath()) {
+            return;
+        }
 
-    drinks = result;
-    if (drinks.length === 0) {
-      showMessage(statusBox, 'We found no drinks here. Try another name or pick a type of drink.');
-    } else {
-      statusBox.replaceChildren();
-      showPage(1);
-    }
-  } catch (error) {
-    if (filter !== startedWith) return;
-    showMessage(statusBox, 'The drinks did not load. Check your internet connection.', loadDrinks);
-  }
+        allDrinks = result;
+        if (allDrinks.length === 0) {
+            showMessage(messageBox, 'We found no drinks here. Try another name or pick a type of drink.');
+        } else {
+            messageBox.innerHTML = "";
+            showPage(1);
+        }
+    }).catch(function (error) {
+        console.log(error);
+        if (path === getPath()) {
+            showError(messageBox, 'The drinks did not load. Check your internet connection.', loadDrinks);
+        }
+    });
 }
 
 // ---------- Pages ----------
 
+// Page 1 shows drinks 0 to 8, page 2 shows drinks 9 to 17, and so on.
 function showPage(page) {
-  currentPage = page;
-  // Page 1 shows drinks 0 to 8, page 2 shows drinks 9 to 17, and so on
-  const start = (page - 1) * DRINKS_PER_PAGE;
-  const drinksOnPage = drinks.slice(start, start + DRINKS_PER_PAGE);
-  drinksBox.replaceChildren(...drinksOnPage.map(createDrinkCard));
-  showPageButtons();
+    let start = (page - 1) * drinksPerPage;
+
+    drinksBox.innerHTML = "";
+    allDrinks.slice(start, start + drinksPerPage).forEach(function (drink) {
+        drinksBox.appendChild(createCard(drink));
+    });
+
+    showPageButtons(page);
 }
 
-function showPageButtons() {
-  pagesBox.replaceChildren();
-  const pageCount = Math.ceil(drinks.length / DRINKS_PER_PAGE);
-  if (pageCount === 1) return;
+function showPageButtons(currentPage) {
+    pagesBox.innerHTML = "";
 
-  for (let page = 1; page <= pageCount; page++) {
-    addPageButton(page, page);
-  }
-  if (currentPage < pageCount) {
-    addPageButton('Next', currentPage + 1);
-  }
+    // Math.ceil rounds up: 10 drinks need 2 pages
+    let pageCount = Math.ceil(allDrinks.length / drinksPerPage);
+    if (pageCount === 1) {
+        return;
+    }
+
+    for (let page = 1; page <= pageCount; page++) {
+        let button = addPageButton(page, page);
+        if (page === currentPage) {
+            button.classList.add('page-active');
+        }
+    }
+    if (currentPage < pageCount) {
+        addPageButton('Next', currentPage + 1);
+    }
 }
 
 function addPageButton(text, page) {
-  const button = createElement('button', 'page-button', text);
-  button.type = 'button';
-  if (text === currentPage) button.setAttribute('aria-current', 'page');
-  button.addEventListener('click', () => {
-    showPage(page);
-    // Go back to the top of the list
-    listTitle.focus({ preventScroll: true });
-    listTitle.scrollIntoView();
-  });
-  pagesBox.append(button);
+    let button = document.createElement('button');
+    button.classList.add('page-btn');
+    button.textContent = text;
+    button.addEventListener('click', function () {
+        showPage(page);
+        // go back up to the title of the list
+        listTitle.scrollIntoView();
+    });
+    pagesBox.appendChild(button);
+    return button;
 }
+
+// ---------- Search ----------
+
+searchForm.addEventListener('submit', function (event) {
+    // the page must not reload
+    event.preventDefault();
+
+    let searchText = searchInput.value.trim();
+    if (searchText === "") {
+        return;
+    }
+    setFilter('search', searchText);
+});
 
 // ---------- Start ----------
 
-searchForm.addEventListener('submit', event => {
-  event.preventDefault(); // do not reload the page
-  const name = searchField.value.trim();
-  if (name === '') {
-    searchField.focus();
-  } else {
-    setFilter('search', name);
-  }
-});
-
-if (filter.kind === 'search') searchField.value = filter.value;
 loadCategories();
 loadDrinks();

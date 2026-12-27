@@ -1,542 +1,442 @@
-/* ---------- Variables ---------- */
-:root {
-  --mint: #bfe6d0;
-  --foam: #f7fbf8;
-  --smoke: #2b2a33;
-  --cherry: #b0183c;
-  --muted: #5a5966;
+/* Colours:
+   #bfe6d0 mint, #f7fbf8 foam, #2b2a33 smoke, #b0183c cherry, #5a5966 muted text */
 
-  --side: clamp(20px, 6vw, 88px);  /* space on the left and right of every section */
-  --header-height: 100px;
-}
-
-/* ---------- Base ---------- */
-* {
-  box-sizing: border-box;
-}
-
+/* base styles */
 html {
-  /* links like #saved stop below the fixed header, not under it */
-  scroll-padding-top: var(--header-height);
+    /* links like #saved stop below the fixed header, not under it */
+    scroll-padding-top: 100px;
 }
-
 body {
-  margin: 0;
-  padding-top: var(--header-height);  /* room for the fixed header */
-  background: var(--foam);
-  color: var(--smoke);
-  font-family: "Albert Sans", sans-serif;
-  font-size: 18px;
-  line-height: 1.55;
+    /* space for the fixed header */
+    padding-top: 100px;
+    background-color: #f7fbf8;
+    color: #2b2a33;
+    font-family: "Albert Sans", sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
 }
-
-/* Keeps the footer at the bottom on pages with little content */
 main {
-  min-height: 100vh;
+    /* keeps the footer at the bottom on short pages */
+    min-height: 100vh;
 }
-
+.container {
+    max-width: 1264px;
+    width: 90%;
+    margin: 0 auto;
+}
 h1,
 h2 {
-  margin: 0;
-  font-family: "Caprasimo", serif;
-  font-weight: 400;
-  overflow-wrap: break-word;
+    font-family: "Caprasimo", serif;
+    overflow-wrap: break-word;
 }
-
 h1 {
-  font-size: clamp(50px, 7.4vw, 106px);
-  line-height: 0.98;
+    font-size: 106px;
+    line-height: 0.98;
 }
-
 h2 {
-  font-size: clamp(32px, 3.4vw, 46px);
-  line-height: 1.1;
+    font-size: 46px;
+    line-height: 1.1;
 }
-
 a {
-  color: inherit;
+    color: inherit;
+}
+button,
+input {
+    font-family: "Albert Sans", sans-serif;
+    font-size: 18px;
+}
+button {
+    border: none;
+    cursor: pointer;
 }
 
-/* The hidden attribute always wins, even over display: flex */
-[hidden] {
-  display: none !important;
-}
-
-/* Keyboard focus */
+/* outline for visitors who use the keyboard */
 :focus-visible {
-  outline: 3px solid var(--smoke);
-  outline-offset: 3px;
+    outline: 3px solid #2b2a33;
+    outline-offset: 3px;
 }
-
-.site-header.scrolled :focus-visible,
-.site-footer :focus-visible,
+.header-scrolled :focus-visible,
+.footer-main :focus-visible,
 .cookie-notice :focus-visible {
-  outline-color: var(--mint);
+    outline-color: #bfe6d0;
 }
 
-/* ---------- Buttons ---------- */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--cherry);
-  color: #ffffff;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+/* buttons */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    padding: 0 28px;
+    border-radius: 6px;
+    background-color: #b0183c;
+    color: #ffffff;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.btn:hover {
+    background-color: #8a102d;
+}
+.btn-smoke {
+    height: 52px;
+    padding: 0 22px;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+.btn-smoke:hover {
+    background-color: #15141a;
+}
+.btn-mint {
+    height: 56px;
+}
+.btn-mint,
+.header-scrolled .btn-smoke {
+    background-color: #bfe6d0;
+    color: #2b2a33;
+}
+.btn-mint:hover,
+.header-scrolled .btn-smoke:hover {
+    background-color: #a0d4b7;
 }
 
-.button:hover {
-  background: #8a102d;
-}
-
-.button-smoke {
-  min-height: 52px;
-  padding: 0 22px;
-  background: var(--smoke);
-  color: var(--foam);
-}
-
-.button-smoke:hover {
-  background: #15141a;
-}
-
-.button-mint,
-.site-header.scrolled .button-smoke {
-  background: var(--mint);
-  color: var(--smoke);
-}
-
-.button-mint:hover,
-.site-header.scrolled .button-smoke:hover {
-  background: #a0d4b7;
-}
-
-/* ---------- Logo ---------- */
+/* logo */
 .logo {
-  font-family: "Caprasimo", serif;
-  font-size: 28px;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
+    font-family: "Caprasimo", serif;
+    font-size: 28px;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
-/* ---------- Header ---------- */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24px var(--side);
-  background: var(--mint);
-  transition: background-color 0.2s, color 0.2s, padding 0.2s;
+/* header */
+.header-main {
+    width: 100%;
+    padding: 24px 0;
+    background-color: #bfe6d0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: all 0.2s;
 }
-
 /* main.js adds this class when the page is scrolled */
-.site-header.scrolled {
-  padding-top: 16px;
-  padding-bottom: 16px;
-  background: var(--smoke);
-  color: var(--foam);
+.header-scrolled {
+    padding: 16px 0;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+.header-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ul-element {
+    display: flex;
+    align-items: center;
+    column-gap: 36px;
+}
+.nav-a {
+    padding-bottom: 2px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.nav-a:hover,
+.active {
+    border-color: #b0183c;
+}
+.header-scrolled .nav-a:hover,
+.header-scrolled .active {
+    border-color: #bfe6d0;
 }
 
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 36px;
+/* the burger button is only visible at 768px and below (responsive.css) */
+.burger-bar {
+    display: none;
+    width: 48px;
+    height: 48px;
+    background-color: transparent;
+    color: inherit;
+    font-size: 28px;
+}
+.burger-bar .fa-xmark {
+    display: none;
 }
 
-.nav-link {
-  padding-top: 3px;
-  border-bottom: 3px solid transparent;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 0.2s;
-}
-
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-  border-color: var(--cherry);
-}
-
-.site-header.scrolled .nav-link:hover,
-.site-header.scrolled .nav-link[aria-current="page"] {
-  border-color: var(--mint);
-}
-
-/* The burger button is only shown at 768px and below (responsive.css) */
-.burger {
-  display: none;
-  width: 48px;
-  height: 48px;
-  padding: 12px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.burger svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-}
-
-/* Closed: show the three lines. Open: show the X. */
-.burger[aria-expanded="false"] .icon-close,
-.burger[aria-expanded="true"] .icon-lines {
-  display: none;
-}
-
-/* ---------- Page title on mint ---------- */
+/* page title on mint */
 .page-title {
-  padding: 48px var(--side) 64px;
-  background: var(--mint);
+    padding: 48px 0 64px;
+    background-color: #bfe6d0;
 }
 
-/* ---------- Form fields ---------- */
+/* form fields */
 label {
-  font-weight: 700;
+    font-weight: 700;
+}
+.input-element {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 2px solid #2b2a33;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #2b2a33;
+}
+.input-element::placeholder {
+    color: #74737e;
 }
 
-.field {
-  width: 100%;
-  min-width: 0;
-  height: 52px;
-  padding: 0 16px;
-  border: 2px solid var(--smoke);
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--smoke);
-  font: inherit;
-}
-
-.field::placeholder {
-  color: #74737e;
-  opacity: 1;
-}
-
-/* ---------- Messages: loading, error, nothing found ---------- */
+/* messages: loading, error, nothing found */
 .message {
-  margin: 0 0 20px;
+    margin-bottom: 20px;
 }
 
-/* ---------- Drink card ---------- */
+/* drink cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 2%;
+}
+.card {
+    width: 32%;
+}
 .card-photo {
-  position: relative;
-  overflow: hidden;  /* the photo grows inside this frame */
-  aspect-ratio: 1;
-  border-radius: 6px;
-  background: var(--mint);  /* visible while the photo loads */
+    border-radius: 6px;
+    background-color: #bfe6d0;
+    /* the photo grows inside this box */
+    overflow: hidden;
+    position: relative;
 }
-
-.card-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.2s;
+.card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: all 0.2s;
 }
-
-.card-photo-link {
-  display: block;
-  height: 100%;
-}
-
 .card-label {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 12px;
-  border-radius: 6px;
-  background: var(--cherry);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  pointer-events: none;  /* a click on the label opens the drink */
+    padding: 4px 12px;
+    border-radius: 6px;
+    background-color: #b0183c;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    position: absolute;
+    top: 12px;
+    left: 12px;
 }
-
 .card-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin-top: 14px;
-  line-height: 1.3;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-top: 14px;
+    line-height: 1.3;
 }
-
 .card-name {
-  min-width: 0;
-  margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+    font-size: 21px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: all 0.2s;
 }
-
-.card-name a {
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
 .card-price {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 700;
-  white-space: nowrap;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.card:hover .card-image {
+    transform: scale(1.04);
+}
+.card:hover .card-name {
+    color: #b0183c;
 }
 
-.card:hover img {
-  transform: scale(1.04);
-}
-
-.card:hover .card-name a {
-  color: var(--cherry);
-}
-
+/* heart button on the photo */
 .heart {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 48px;
-  height: 48px;
-  padding: 12px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--foam);
-  color: var(--smoke);
-  cursor: pointer;
-  transition: color 0.2s;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #f7fbf8;
+    color: #2b2a33;
+    font-size: 22px;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    transition: all 0.2s;
 }
-
-.heart svg {
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-
 .heart:hover,
-.heart[aria-pressed="true"] {
-  color: var(--cherry);
+.heart-saved {
+    color: #b0183c;
 }
-
-.heart[aria-pressed="true"] svg {
-  fill: currentColor;
-}
-
-/* The heart lies on a photo, so its focus line needs a light ring to be visible */
 .heart:focus-visible {
-  outline-offset: 0;
-  box-shadow: 0 0 0 6px var(--foam);
+    /* inside the circle, so it is visible on every photo */
+    outline-offset: -5px;
 }
 
-/* ---------- Menu page ---------- */
+/* menu page: title and search */
 .menu-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    column-gap: 24px;
 }
-
-.search {
-  flex: 0 1 460px;
+.search-form {
+    width: 460px;
 }
-
-.search label {
-  display: block;
-  margin-bottom: 9px;
-}
-
 .search-row {
-  display: flex;
-  gap: 8px;
+    display: flex;
+    column-gap: 8px;
+    margin-top: 9px;
 }
 
-.menu-layout {
-  display: grid;
-  grid-template-columns: 238px minmax(0, 1fr);
-  gap: 64px;
-  padding: 64px var(--side) 112px;
+/* menu page: filters */
+.menu-section {
+    padding: 64px 0 112px;
 }
-
+.menu-element {
+    display: flex;
+    column-gap: 64px;
+}
+.filters {
+    width: 238px;
+}
 .filters-title {
-  margin: 0 0 9px;
-  padding-left: 16px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
+    margin-bottom: 9px;
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
 }
-
 .filters-list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+.filter-btn {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #2b2a33;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.filter-btn:hover {
+    background-color: #e2f3e9;
+}
+.filter-active,
+.filter-active:hover {
+    background-color: #bfe6d0;
+    font-weight: 700;
+}
+.filter-btn:focus-visible {
+    /* inside the button, because the row on phones would cut it off */
+    outline-offset: -3px;
 }
 
-.filter {
-  flex: none;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.2s;
+/* menu page: drinks and page numbers */
+.menu-drinks {
+    /* takes all the space next to the filters */
+    flex: 1;
 }
-
-.filter:hover {
-  background: #e2f3e9;
-}
-
-.filter[aria-pressed="true"] {
-  background: var(--mint);
-  font-weight: 700;
-}
-
-/* Inside the button, because the scrolling row on phones would cut it off */
-.filter:focus-visible {
-  outline-offset: -3px;
-}
-
 .menu-drinks h2 {
-  margin-bottom: 26px;
+    margin-bottom: 26px;
 }
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 28px;
-}
-
 .pages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 54px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 54px;
+}
+.page-btn {
+    min-width: 48px;
+    height: 48px;
+    padding: 0 14px;
+    border: 2px solid #2b2a33;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #2b2a33;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+.page-btn:hover {
+    background-color: #bfe6d0;
+}
+.page-active,
+.page-active:hover {
+    background-color: #2b2a33;
+    color: #f7fbf8;
 }
 
-.page-button {
-  min-width: 48px;
-  height: 48px;
-  padding: 0 14px;
-  border: 2px solid var(--smoke);
-  border-radius: 6px;
-  background: none;
-  color: var(--smoke);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s;
+/* footer */
+.footer-main {
+    padding: 28px 0;
+    background-color: #2b2a33;
+    color: #f7fbf8;
 }
-
-.page-button:hover {
-  background: var(--mint);
+.footer-element {
+    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
 }
-
-.page-button[aria-current="page"] {
-  background: var(--smoke);
-  color: var(--foam);
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  min-height: 100px;
-  padding: 28px var(--side);
-  background: var(--smoke);
-  color: var(--foam);
-}
-
 .footer-brand {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
 }
-
 .footer-brand .logo {
-  font-size: 23px;
+    font-size: 23px;
 }
-
 .footer-georgian {
-  color: var(--mint);
-  font-family: "Noto Serif Georgian", serif;
-  font-size: 17px;
-  font-weight: 800;
+    color: #bfe6d0;
+    font-family: "Noto Serif Georgian", serif;
+    font-size: 17px;
+    font-weight: 800;
 }
-
 .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 26px;
-  font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 26px;
+    font-weight: 600;
 }
-
-.footer-links a {
-  text-underline-offset: 3px;
-  transition: color 0.2s;
+.footer-main li a,
+.footer-credit a {
+    text-decoration: underline;
+    transition: all 0.2s;
 }
-
-.footer-links a:hover {
-  color: var(--mint);
+.footer-main li a:hover,
+.footer-credit a:hover {
+    color: #bfe6d0;
 }
-
 .footer-credit {
-  margin: 0;
-  color: #c0c2c5;
-  font-size: 16px;
+    color: #c0c2c5;
+    font-size: 16px;
 }
 
-/* ---------- Cookie notice ---------- */
+/* cookie notice: hidden until main.js adds the class cookie-show */
 .cookie-notice {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 5;  /* below the header, so the open burger menu covers it */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px var(--side);
-  background: var(--smoke);
-  color: var(--foam);
+    display: none;
+    width: 100%;
+    padding: 24px 0;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    /* below the header, so the open burger menu covers it */
+    z-index: 50;
 }
-
-.cookie-notice p {
-  margin: 0;
+.cookie-show {
+    display: block;
 }
-
-.cookie-notice .button {
-  min-height: 56px;
-}
-
-/* ---------- Less motion for visitors who ask for it ---------- */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
+.cookie-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
 }

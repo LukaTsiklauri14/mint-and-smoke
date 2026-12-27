@@ -1,173 +1,189 @@
-/* Media queries only, from the widest screen to the narrowest */
-
-/* ---------- Wider than 1440px: the content stops growing ---------- */
-@media (min-width: 1441px) {
-  :root {
-    /* The content is 1264px wide. The rest of the width is split between the two sides.
-       It is padding, so the background colours still fill the whole window. */
-    --side: calc((100% - 1264px) / 2);
-  }
-}
-
-/* ---------- 1024px and below ---------- */
+/* 1024px and below */
 @media (max-width: 1024px) {
-  .site-nav {
-    gap: 22px;
-  }
+    h1 {
+        font-size: 76px;
+    }
+    h2 {
+        font-size: 35px;
+    }
+    .ul-element {
+        column-gap: 22px;
+    }
 
-  .menu-layout {
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 32px;
-  }
+    /* menu page: 2 cards in a row */
+    .menu-element {
+        column-gap: 32px;
+    }
+    .filters {
+        width: 200px;
+    }
+    .cards {
+        row-gap: 32px;
+    }
+    .card {
+        width: 49%;
+    }
 
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
-  }
-
-  .site-footer {
-    padding-top: 35px;
-    padding-bottom: 35px;
-  }
-
-  .footer-credit {
-    flex-basis: 100%;  /* the text gets its own row */
-  }
+    /* the footer text gets its own row */
+    .footer-main {
+        padding: 35px 0;
+    }
+    .footer-credit {
+        width: 100%;
+    }
 }
 
-/* ---------- 768px and below: burger menu ---------- */
+/* 768px and below: burger menu */
 @media (max-width: 768px) {
-  :root {
-    --header-height: 96px;
-  }
+    html {
+        scroll-padding-top: 96px;
+    }
+    body {
+        padding-top: 96px;
+    }
+    h1 {
+        font-size: 57px;
+    }
+    h2 {
+        font-size: 32px;
+    }
+    .page-title {
+        padding: 28px 0 40px;
+    }
 
-  .burger {
-    display: block;
-  }
+    /* closed menu: only the burger button is visible */
+    .navigation {
+        display: none;
+    }
+    .burger-bar {
+        display: block;
+    }
+    /* the logo and the X stay above the open menu */
+    .header-element .logo,
+    .burger-bar {
+        position: relative;
+        z-index: 1;
+    }
 
-  /* The logo and the X stay above the open panel */
-  .site-header .logo,
-  .burger {
-    position: relative;
-    z-index: 1;
-  }
+    /* open menu: main.js adds the class menu-open to the body */
+    .menu-open {
+        /* the page behind does not scroll */
+        overflow: hidden;
+    }
+    .menu-open .header-main {
+        background-color: #2b2a33;
+        color: #f7fbf8;
+    }
+    .menu-open .navigation {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 104px 5% 24px;
+        background-color: #2b2a33;
+        overflow: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+    .menu-open .ul-element {
+        height: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 10px;
+    }
+    .menu-open .nav-a {
+        display: flex;
+        align-items: center;
+        height: 48px;
+        padding: 0;
+        border: none;
+        color: #bfe6d0;
+        font-family: "Caprasimo", serif;
+        font-size: 23px;
+        font-weight: 400;
+    }
+    .menu-open .nav-a:hover {
+        color: #f7fbf8;
+    }
+    .nav-book {
+        width: 100%;
+        /* pushes the button to the bottom */
+        margin-top: auto;
+    }
+    .menu-open .header-main .btn {
+        width: 100%;
+        height: 60px;
+        background-color: #b0183c;
+        color: #ffffff;
+    }
+    .menu-open .header-main .btn:hover {
+        background-color: #8a102d;
+    }
+    .menu-open .header-main :focus-visible {
+        outline-color: #bfe6d0;
+    }
+    .menu-open .fa-bars {
+        display: none;
+    }
+    .menu-open .fa-xmark {
+        display: inline-block;
+    }
 
-  /* Closed: the links are hidden */
-  .site-nav {
-    display: none;
-  }
-
-  /* Open: main.js adds the class "menu-open" to the body */
-  .menu-open {
-    overflow: hidden;  /* the page behind does not scroll */
-  }
-
-  .menu-open .site-header {
-    background: var(--smoke);
-    color: var(--foam);
-  }
-
-  .menu-open .site-nav {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: calc(var(--header-height) + 8px) var(--side) 24px;
-    overflow-y: auto;
-    background: var(--smoke);
-  }
-
-  .menu-open .nav-link {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    color: var(--mint);
-    font-family: "Caprasimo", serif;
-    font-size: 23px;
-    font-weight: 400;
-  }
-
-  .menu-open .nav-link:hover,
-  .menu-open .nav-link[aria-current="page"] {
-    border-color: transparent;
-  }
-
-  .menu-open .site-header .button {
-    width: 100%;
-    min-height: 60px;
-    margin-top: auto;  /* pushes the button to the bottom */
-    background: var(--cherry);
-    color: #ffffff;
-  }
-
-  .menu-open .nav-link:hover {
-    color: var(--foam);
-  }
-
-  .menu-open .site-header :focus-visible {
-    outline-color: var(--mint);
-  }
-
-  .page-title {
-    padding-top: 28px;
-    padding-bottom: 40px;
-  }
+    /* menu page: the filters are above the drinks */
+    .menu-section {
+        padding: 32px 0 64px;
+    }
+    .menu-element {
+        flex-direction: column;
+        row-gap: 28px;
+    }
+    .filters {
+        width: 100%;
+    }
+    .filters-title {
+        padding-left: 0;
+    }
+    /* one row that scrolls sideways */
+    .filters-list {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
 }
 
-/* ---------- 768px and below: menu page ---------- */
-@media (max-width: 768px) {
-  .menu-layout {
-    display: block;
-    padding-top: 32px;
-    padding-bottom: 64px;
-  }
-
-  .filters-title {
-    padding-left: 0;
-  }
-
-  /* The categories become one row that scrolls sideways */
-  .filters-list {
-    flex-direction: row;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .menu-drinks {
-    margin-top: 28px;
-  }
-}
-
-/* ---------- 480px and below ---------- */
+/* 480px and below */
 @media (max-width: 480px) {
-  .page-title {
-    padding-top: 24px;
-  }
+    h1 {
+        font-size: 50px;
+    }
+    .page-title {
+        padding-top: 24px;
+    }
 
-  .menu-top {
-    display: block;
-  }
+    /* menu page: the search goes under the title */
+    .menu-top {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 28px;
+    }
+    .search-form {
+        width: 100%;
+    }
 
-  .search {
-    margin-top: 28px;
-  }
+    /* the price goes under the name */
+    .card-info {
+        flex-direction: column;
+    }
 
-  /* The price goes under the name */
-  .card-info {
-    flex-direction: column;
-  }
-
-  .cookie-notice {
-    flex-direction: column;
-    align-items: stretch;
-  }
+    .cookie-element {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
 
-/* ---------- 320px ---------- */
+/* 320px */
 @media (max-width: 320px) {
-  h1 {
-    font-size: 40px;
-  }
+    h1 {
+        font-size: 40px;
+    }
 }

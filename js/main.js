@@ -1,180 +1,208 @@
-// Shared by all four pages: small helpers, saved drinks, drink card, header on scroll, burger menu, cookie notice.
+// This file is used on all four pages.
 
-// ---------- Small helpers ----------
+// ---------- Drink of the day ----------
 
-// Creates an element with a class and a text. textContent is safe for text from the API.
-function createElement(tag, className, text = '') {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
+// Mojito, Margarita, Dry Martini, Manhattan, Cosmopolitan, Espresso Martini, Aperol Spritz, Boulevardier
+let featuredIds = ['11000', '11007', '11005', '11008', '17196', '17212', '178325', '17251'];
+
+// The day of the month (1 to 31) picks one of the 8 drinks.
+let tonightId = featuredIds[new Date().getDate() % 8];
+
+// ---------- Messages ----------
+
+// Shows a text in a box, for example "Loading drinks…"
+function showMessage(box, text) {
+    box.innerHTML = "";
+
+    let message = document.createElement('p');
+    message.classList.add('message');
+    message.textContent = text;
+    box.appendChild(message);
 }
 
-// Shows a message inside a box, for example "Loading drinks…" or an error.
-// If a function is given as "retry", a "Try again" button calls it.
-function showMessage(box, text, retry) {
-  box.replaceChildren(createElement('p', 'message', text));
-  if (retry) {
-    const button = createElement('button', 'button', 'Try again');
-    button.type = 'button';
-    button.addEventListener('click', retry);
-    box.append(button);
-  }
-}
+// Shows an error and a button. The button calls the function tryAgain.
+function showError(box, text, tryAgain) {
+    showMessage(box, text);
 
-// Today's local date as text, for example "2027-01-15".
-function getToday() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
+    let button = document.createElement('button');
+    button.classList.add('btn');
+    button.textContent = 'Try again';
+    button.addEventListener('click', function () {
+        tryAgain();
+    });
+    box.appendChild(button);
 }
 
 // ---------- Saved drinks ----------
 
-// Returns the saved drinks as an array. Nothing saved yet means an empty array.
+// Reads the saved drinks. localStorage keeps only text, so JSON.parse makes an array from it.
 function getSavedDrinks() {
-  const saved = localStorage.getItem('savedDrinks');
-  return saved ? JSON.parse(saved) : [];
+    let savedText = localStorage.getItem('savedDrinks');
+    if (savedText) {
+        return JSON.parse(savedText);
+    }
+    return [];
 }
 
 function isSaved(id) {
-  return getSavedDrinks().some(drink => drink.id === id);
+    for (let item of getSavedDrinks()) {
+        if (item.id === id) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Saves the drink, or removes it if it is already saved.
 function toggleSaved(drink) {
-  let saved = getSavedDrinks();
-  if (isSaved(drink.idDrink)) {
-    saved = saved.filter(item => item.id !== drink.idDrink);
-  } else {
-    saved.push({ id: drink.idDrink, name: drink.strDrink, thumb: drink.strDrinkThumb });
-  }
-  localStorage.setItem('savedDrinks', JSON.stringify(saved));
-  updateSaved();
+    let savedDrinks = getSavedDrinks();
+
+    if (isSaved(drink.idDrink)) {
+        savedDrinks = savedDrinks.filter((item) => item.id !== drink.idDrink);
+    } else {
+        savedDrinks.push({
+            id: drink.idDrink,
+            name: drink.strDrink,
+            thumb: drink.strDrinkThumb
+        });
+    }
+
+    // JSON.stringify makes a text from the array
+    localStorage.setItem('savedDrinks', JSON.stringify(savedDrinks));
+    showSavedCount();
 }
 
-// Updates the number in the header and all the hearts on the page.
-function updateSaved() {
-  document.querySelector('.saved-count').textContent = getSavedDrinks().length;
-  document.querySelectorAll('.heart').forEach(heart => {
-    heart.setAttribute('aria-pressed', isSaved(heart.dataset.id));
-  });
+// The number in the header: "Saved drinks (3)"
+function showSavedCount() {
+    document.getElementById('saved-count').textContent = getSavedDrinks().length;
 }
 
-// "pageshow" runs on load, and also when the visitor returns with the Back button
-window.addEventListener('pageshow', updateSaved);
+showSavedCount();
 
 // ---------- Drink card ----------
 
-const HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 2 12 2 8.3 A5.2 5.2 0 0 1 12 6 A5.2 5.2 0 0 1 22 8.3 C22 12 19 15.5 12 20.5 Z"/></svg>';
+// Full red heart if the drink is saved, empty heart if it is not.
+function showHeart(heart, drink) {
+    heart.innerHTML = "";
 
-function createHeart(drink) {
-  const heart = createElement('button', 'heart');
-  heart.type = 'button';
-  heart.innerHTML = HEART_ICON; // our own icon, not text from the API
-  heart.dataset.id = drink.idDrink;
-  heart.setAttribute('aria-label', 'Save ' + drink.strDrink);
-  heart.setAttribute('aria-pressed', isSaved(drink.idDrink));
-  heart.addEventListener('click', () => toggleSaved(drink));
-  return heart;
+    let icon = document.createElement('i');
+    if (isSaved(drink.idDrink)) {
+        icon.classList.add('fa-solid', 'fa-heart');
+        heart.classList.add('heart-saved');
+        heart.setAttribute('aria-label', 'Remove ' + drink.strDrink);
+    } else {
+        icon.classList.add('fa-regular', 'fa-heart');
+        heart.classList.remove('heart-saved');
+        heart.setAttribute('aria-label', 'Save ' + drink.strDrink);
+    }
+    heart.appendChild(icon);
 }
 
-// The home page saves the drink of the day in localStorage.
-function isTonightsDrink(id) {
-  const tonight = JSON.parse(localStorage.getItem('drinkOfTheDay'));
-  return tonight !== null && tonight.date === getToday() && tonight.drink.idDrink === id;
-}
+// Makes one card: photo, heart button, name and price.
+function createCard(drink) {
+    let card = document.createElement('article');
+    card.classList.add('card');
 
-// One drink card: photo with a heart button, name and price.
-function createDrinkCard(drink) {
-  const link = 'drink.html?id=' + drink.idDrink;
+    // 1. the photo, it is a link to the drink page
+    let photo = document.createElement('div');
+    photo.classList.add('card-photo');
 
-  const image = document.createElement('img');
-  image.src = drink.strDrinkThumb + '/medium';
-  image.alt = drink.strDrink;
-  image.width = 350;
-  image.height = 350;
-  image.loading = 'lazy';
+    let photoLink = document.createElement('a');
+    photoLink.setAttribute('href', 'drink.html?id=' + drink.idDrink);
 
-  const photoLink = createElement('a', 'card-photo-link');
-  photoLink.href = link;
-  photoLink.tabIndex = -1; // the name is the same link, so Tab stops only once
-  photoLink.append(image);
+    let image = document.createElement('img');
+    image.classList.add('card-image');
+    image.setAttribute('src', drink.strDrinkThumb + '/medium');
+    image.setAttribute('alt', drink.strDrink);
+    // the browser keeps a square space while the photo loads
+    image.setAttribute('width', '350');
+    image.setAttribute('height', '350');
+    photoLink.appendChild(image);
 
-  const photo = createElement('div', 'card-photo');
-  photo.append(photoLink, createHeart(drink));
-  if (isTonightsDrink(drink.idDrink)) {
-    photo.append(createElement('span', 'card-label', 'Tonight’s drink'));
-  }
+    if (drink.idDrink === tonightId) {
+        let label = document.createElement('span');
+        label.classList.add('card-label');
+        label.textContent = 'Tonight’s drink';
+        photoLink.appendChild(label);
+    }
+    photo.appendChild(photoLink);
 
-  const nameLink = createElement('a', '', drink.strDrink);
-  nameLink.href = link;
-  const name = createElement('h3', 'card-name');
-  name.append(nameLink);
+    // 2. the heart button
+    let heart = document.createElement('button');
+    heart.classList.add('heart');
+    showHeart(heart, drink);
+    heart.addEventListener('click', function () {
+        toggleSaved(drink);
+        showHeart(heart, drink);
+    });
+    photo.appendChild(heart);
+    card.appendChild(photo);
 
-  const info = createElement('div', 'card-info');
-  info.append(name, createElement('p', 'card-price', getPrice(drink.idDrink) + ' ₾'));
+    // 3. the name and the price
+    let info = document.createElement('div');
+    info.classList.add('card-info');
 
-  const card = createElement('article', 'card');
-  card.append(photo, info);
-  return card;
+    let name = document.createElement('h3');
+    name.classList.add('card-name');
+    let nameLink = document.createElement('a');
+    nameLink.setAttribute('href', 'drink.html?id=' + drink.idDrink);
+    nameLink.textContent = drink.strDrink;
+    name.appendChild(nameLink);
+    info.appendChild(name);
+
+    let price = document.createElement('p');
+    price.classList.add('card-price');
+    price.textContent = getPrice(drink.idDrink) + ' ₾';
+    info.appendChild(price);
+    card.appendChild(info);
+
+    return card;
 }
 
 // ---------- Header changes colour on scroll ----------
 
-const header = document.querySelector('.site-header');
+let header = document.querySelector('.header-main');
 
-function updateHeader() {
-  // The class is added when the page is scrolled more than 20px, and removed at the top
-  header.classList.toggle('scrolled', window.scrollY > 20);
+function changeHeader() {
+    if (window.scrollY > 20) {
+        header.classList.add('header-scrolled');
+    } else {
+        header.classList.remove('header-scrolled');
+    }
 }
 
-window.addEventListener('scroll', updateHeader);
-updateHeader(); // the page can already be scrolled after a refresh
+window.addEventListener('scroll', changeHeader);
+// after a refresh the page can already be scrolled
+changeHeader();
 
 // ---------- Burger menu ----------
 
-const burger = document.querySelector('.burger');
-const nav = document.querySelector('.site-nav');
-const behindMenu = document.querySelectorAll('main, .site-footer, .cookie-notice');
+let burgerBar = document.getElementById('burger-bar');
+let navLinks = document.querySelectorAll('.navigation a');
 
-function setMenu(open) {
-  document.body.classList.toggle('menu-open', open);
-  burger.setAttribute('aria-expanded', open);
-  // inert: the Tab key cannot reach the page behind the open menu
-  behindMenu.forEach(element => element.inert = open);
-}
-
-burger.addEventListener('click', () => {
-  const isOpen = burger.getAttribute('aria-expanded') === 'true';
-  setMenu(!isOpen);
+// The class opens the menu, the styles are in responsive.css
+burgerBar.addEventListener('click', function () {
+    document.body.classList.toggle('menu-open');
 });
 
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+// A click on a link closes the menu.
+navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+        document.body.classList.remove('menu-open');
+    });
 });
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
-    setMenu(false);
-    burger.focus();
-  }
-});
-
-// Close the menu if the window becomes wide enough for the normal navigation
-window.matchMedia('(min-width: 769px)').addEventListener('change', () => setMenu(false));
 
 // ---------- Cookie notice ----------
 
-const cookieNotice = document.querySelector('.cookie-notice');
+let cookieNotice = document.getElementById('cookie-notice');
+let cookieBtn = document.getElementById('cookie-btn');
 
-// The notice is hidden in the HTML. Show it only if the visitor has not accepted yet.
+// Show the notice only if the visitor has not clicked Accept before.
 if (localStorage.getItem('cookiesAccepted') !== 'true') {
-  cookieNotice.hidden = false;
+    cookieNotice.classList.add('cookie-show');
 }
 
-cookieNotice.querySelector('button').addEventListener('click', () => {
-  localStorage.setItem('cookiesAccepted', 'true');
-  cookieNotice.hidden = true;
+cookieBtn.addEventListener('click', function () {
+    localStorage.setItem('cookiesAccepted', 'true');
+    cookieNotice.classList.remove('cookie-show');
 });

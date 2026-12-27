@@ -1,88 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menu | Mint &amp; Smoke</title>
-  <meta name="description" content="All the drinks at Mint &amp; Smoke. Filter by type or search by name.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Caprasimo&family=Noto+Serif+Georgian:wght@800&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-
-  <script src="js/api.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/menu.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Mint &amp; Smoke</title>
+    <meta name="description" content="All the drinks at Mint &amp; Smoke. Filter by type or search by name.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Caprasimo&family=Noto+Serif+Georgian:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <script defer src="./js/api.js"></script>
+    <script defer src="./js/main.js"></script>
+    <script defer src="./js/menu.js"></script>
 </head>
 <body>
+    <!-- header -->
+    <header class="header-main">
+        <div class="container header-element">
+            <a class="logo" href="index.html">Mint &amp; Smoke</a>
 
-  <header class="site-header">
-    <a class="logo" href="index.html">Mint &amp; Smoke</a>
+            <nav class="navigation">
+                <ul class="ul-element">
+                    <li><a class="nav-a" href="index.html">Home</a></li>
+                    <li><a class="nav-a active" href="menu.html">Menu</a></li>
+                    <li><a class="nav-a" href="booking.html#saved">Saved drinks (<span id="saved-count">0</span>)</a></li>
+                    <li class="nav-book"><a class="btn btn-smoke" href="booking.html">Book a table</a></li>
+                </ul>
+            </nav>
 
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-      <svg class="icon-lines" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 2 H24 M0 12 H24 M0 22 H24"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2 L22 22 M22 2 L2 22"/></svg>
-    </button>
-
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="menu.html" aria-current="page">Menu</a>
-      <a class="nav-link" href="booking.html#saved">Saved drinks (<span class="saved-count">0</span>)</a>
-      <a class="button button-smoke" href="booking.html">Book a table</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="page-title menu-top">
-      <h1>Menu</h1>
-
-      <form class="search" id="search-form" role="search">
-        <label for="search">Search by name</label>
-        <div class="search-row">
-          <input class="field" type="search" id="search" placeholder="Mojito" autocomplete="off">
-          <button class="button button-smoke" type="submit">Search</button>
+            <button class="burger-bar" id="burger-bar" type="button" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-      </form>
-    </section>
+    </header>
 
-    <div class="menu-layout">
-      <aside class="filters">
-        <p class="filters-title" id="filters-title">Type of drink</p>
-        <!-- js/menu.js adds the category buttons here -->
-        <div class="filters-list" id="filters" role="group" aria-labelledby="filters-title"></div>
-      </aside>
+    <main>
+        <!-- title and search -->
+        <section class="page-title">
+            <div class="container menu-top">
+                <h1>Menu</h1>
 
-      <section class="menu-drinks">
-        <h2 id="list-title" tabindex="-1">Cocktails</h2>
-        <!-- js/menu.js shows "Loading", errors and "nothing found" here -->
-        <div id="status" role="status"></div>
-        <div class="card-grid" id="drinks"></div>
-        <nav class="pages" id="pages" aria-label="Menu pages"></nav>
-      </section>
-    </div>
-  </main>
+                <form class="search-form" id="search-form" action="">
+                    <label for="search">Search by name</label>
+                    <div class="search-row">
+                        <input class="input-element" type="text" id="search" name="search" placeholder="Mojito">
+                        <button class="btn btn-smoke" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+        </section>
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <a class="logo" href="index.html">Mint &amp; Smoke</a>
-      <span class="footer-georgian" lang="ka">პიტნა და კვამლი</span>
-    </div>
+        <!-- filters and drinks: js/menu.js fills the empty boxes -->
+        <section class="menu-section">
+            <div class="container menu-element">
+                <aside class="filters">
+                    <p class="filters-title">Type of drink</p>
+                    <div class="filters-list" id="filters"></div>
+                </aside>
 
-    <nav class="footer-links" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="booking.html">Book a table</a>
-    </nav>
+                <div class="menu-drinks">
+                    <h2 id="list-title">Cocktails</h2>
+                    <div id="message"></div>
+                    <div class="cards" id="drinks"></div>
+                    <div class="pages" id="pages"></div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <p class="footer-credit">University project. Drinks and photos from TheCocktailDB.</p>
-  </footer>
+    <!-- footer -->
+    <footer class="footer-main">
+        <div class="container footer-element">
+            <div class="footer-brand">
+                <a class="logo" href="index.html">Mint &amp; Smoke</a>
+                <p class="footer-georgian" lang="ka">პიტნა და კვამლი</p>
+            </div>
 
-  <aside class="cookie-notice" aria-label="Cookie notice" hidden>
-    <p>We store your saved drinks and your choice here in your browser, so they are still there next time.</p>
-    <button class="button button-mint" type="button">Accept</button>
-  </aside>
+            <nav>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="booking.html">Book a table</a></li>
+                </ul>
+            </nav>
 
+            <div class="footer-credit">
+                <p>University project. Drinks and photos from TheCocktailDB.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- cookie notice: js/main.js shows it until the visitor clicks Accept -->
+    <aside class="cookie-notice" id="cookie-notice">
+        <div class="container cookie-element">
+            <p>We store your saved drinks and your choice here in your browser, so they are still there next time.</p>
+            <button class="btn btn-mint" id="cookie-btn" type="button">Accept</button>
+        </div>
+    </aside>
 </body>
 </html>
