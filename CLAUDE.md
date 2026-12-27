@@ -62,7 +62,7 @@ Page scripts share one global space. Never declare the same `let` name in `main.
 
 ### Simpler logic
 
-- **Poured glass:** use `course/simple-glass/` (tested) instead of `glassSVG()`. Copy `glass.svg` to `images/`, the CSS to `style.css` and `responsive.css`, and the JS to `main.js`.
+- **Poured glass:** use `showGlass()` in `js/main.js`. See "The poured glass" below.
 - **Drink of the day:** `featuredIds[new Date().getDate() % 8]`. No localStorage for it. The "Tonight's drink" label compares the id with this one.
 - **Featured drinks:** first create the 8 empty boxes in order, then one fetch for each box fills it.
 - **Burger:** click adds or removes one class on `body`. A click on a link removes it. "Page behind does not scroll" goes inside the 768px media query.
@@ -104,16 +104,17 @@ css/reset.css       The reset from lesson 9
 css/style.css       Base styles, components, page sections
 css/responsive.css  Media queries only
 js/api.js           Requests to TheCocktailDB, blocked words, getPrice
+js/colors.js        Colours of the drinks for the poured glass
 js/main.js          Shared: burger, header scroll, cookie notice, saved drinks, drink card, drink of the day
 js/home.js  js/menu.js  js/drink.js  js/booking.js
 images/bar.jpg      Already in the folder. All drink photos come from the API
-images/*.svg        Drawings: glass.svg (phase 3), drink-type icons (phase 4), zigzag.svg (phase 5)
+images/*.svg        Drawings: glass-NAME.svg, 10 glasses (phase 3), drink-type icons (phase 4), zigzag.svg (phase 5)
 design/             Pictures of the finished design, for reference only (in .gitignore)
 course/             University lessons and CODE-STYLE.md (in .gitignore)
 presentation-notes.md  My notes for the presentation (in .gitignore). Update it in every phase
 ```
 
-Load scripts with `defer` in this order: `api.js`, `main.js`, then the page script. Pages that make no requests only need `main.js`. No ES modules. Header and footer HTML are repeated in each page on purpose.
+Load scripts with `defer` in this order: `api.js`, `main.js`, then the page script. Pages with the poured glass also need `colors.js` before `main.js`. Pages that make no requests only need `main.js`. No ES modules. Header and footer HTML are repeated in each page on purpose.
 
 ## Design
 
@@ -128,7 +129,7 @@ This is our own design. Match the pictures in `design/` closely: layout, spacing
 
 Shared states: `burger-open-phone.png`, `cookie-notice-phone.png`, and `states-desktop.png` (header after scrolling, hover and focus effects).
 
-The idea: mint and smoke. Pale mint areas, dark smoke areas, one cherry red for actions, and heavy rounded headings like a 1970s cocktail menu. The one special thing is **the poured glass**, drawn from the drink's real ingredients. Keep everything around it simple. Do not add gradients, shadows, or scroll animations.
+The idea: mint and smoke. Pale mint areas, dark smoke areas, one cherry red for actions, and heavy rounded headings like a 1970s cocktail menu. The one special thing is **the poured glass**, drawn from the drink's real ingredients. Keep everything around it simple. Do not add gradients (only the glass pictures have them), shadows, or scroll animations.
 
 ### Colours
 
@@ -173,15 +174,15 @@ All with `transition: all 0.2s`:
 
 ### The poured glass
 
-Used on the home page (drink of the day) and on `drink.html`. The style is a fine-line drawing like an illustration in a classic cocktail book: thin lines, muted colours, real proportions. No thick outlines, no bright flat colours, no cartoon details.
+Used on the home page (drink of the day) and on `drink.html`. The style is a fine-line drawing like an illustration in a classic cocktail book: thin lines, muted colours, real proportions. No thick outlines, no cartoon details. The user changed it in phase 3, so it looks different from the pictures in `design/` on purpose.
 
-- **The glass always has the same size**, for every drink. One layer per ingredient (`flex: 1`), so more ingredients make thinner layers (the heights are not exact amounts). First ingredient at the bottom, last at the top.
-- At most 6 layers. If a drink has more, show the first 6 in the glass and list the others below it as "Also: salt, ice".
-- Each layer has a thin 1px line leading to the ingredient name in bold and its measure below. If the measure is null, show only the name.
-- **Never stretch it.** Normal size on desktop and tablet, smaller at 480px and below.
-- Two neighbouring layers must never have the same colour.
-
-Use the tested files in `course/simple-glass/`: `glass.svg` goes to `images/`, `glass.css` to `style.css` and `responsive.css`, `glass.js` (`ingredientColors`, `otherColors`, `getColor`, `showGlass`) to `js/main.js`, and the HTML to the page.
+- **Every drink gets its own glass**, chosen by `strGlass`: highball, beer, rocks, shot, martini, coupe, wine, flute, hurricane, mug. The list `glassShapes` in `js/main.js` finds the shape by a word in the name. Names that are not in the list get the highball.
+- **All glasses have the same height and width** (picture 240x440px, 144x264px at 480px and below). Never change this for one glass.
+- **One liquid in the colour of the cocktail**, not layers. The API has no colour, so `getDrinkColor(ingredients, id)` in `js/colors.js` uses two lists. First `photoColors`: colours with the ids of the drinks, chosen by eye from the photos. If the id is not there, `drinkColors`: the strongest colours are first and the first word found in any ingredient wins. All 508 drinks were compared with their photos. To fix one drink, move its id to another colour in `photoColors`. An id stands there only once.
+- **Realistic liquid:** light, shadow, soft swirls, bubbles and ice are painted in the pictures `images/glass-NAME.svg` and are half transparent, so the colour behind them is visible. Gradients are allowed only there.
+- `.shape-NAME .glass-liquid` in `style.css` gives the liquid its shape: `border-radius` for round parts, `clip-path` for straight ones. The picture and the class must fit together.
+- **Ingredients next to the glass:** a short line, the name in bold and the measure. Only the first 5 are visible. If there are more, the button "More" shows all of them and becomes "Less". If the measure is null, show only the name.
+- The code is newer than `course/simple-glass/`. On the home page call `showGlass(getIngredients(drink), drink.strGlass, drink.idDrink)` with the same HTML as in `drink.html`.
 
 The four drink-type icons on the home page (martini, shot, coffee cup, tall glass) are SVG files in `images/`, in the same style: 1.6px mint lines, muted fills, oval rims. 130px wide on desktop, 84px on phones.
 
@@ -236,7 +237,7 @@ Base URL: `https://www.thecocktaildb.com/api/json/v1/1/` (the `1` is the public 
 | One drink, full details | `lookup.php?i=` |
 
 Behaviour I tested. The code must handle all of it:
-- **Empty results are not an empty array.** `search.php` and `lookup.php` return `{"drinks": null}`. `filter.php` can return `{"drinks": "no data found"}`, a string. Always check `Array.isArray(data.drinks)` (`getData` in `api.js` does it).
+- **Empty results are not an empty array.** `search.php` and `lookup.php` return `{"drinks": null}`. `lookup.php` with an id that is not a number returns an empty answer that is not JSON, so check `Number(drinkId)` before the request. `filter.php` can return `{"drinks": "no data found"}`, a string. Always check `Array.isArray(data.drinks)` (`getData` in `api.js` does it).
 - **`filter.php` returns only** `idDrink`, `strDrink` and `strDrinkThumb`. Full details need `lookup.php`.
 - **Lists stop at 100 drinks** with the free key.
 - **Too many requests in a short time get status 429** (tested: 29 of 90 quick requests failed). A normal visitor does not reach this, but many refreshes in a row can. Then our error message with "Try again" shows.

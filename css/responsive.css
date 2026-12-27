@@ -20,8 +20,24 @@
     .cards {
         row-gap: 32px;
     }
-    .card {
+    .card,
+    .cards-four .card {
         width: 49%;
+    }
+
+    /* drink page */
+    .drink-info .long-name {
+        font-size: 46px;
+    }
+    /* the steps go under the glass, so the names have more space */
+    .drink-recipe .drink-element {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 40px;
+    }
+    .drink-glass,
+    .drink-steps {
+        width: 100%;
     }
 
     /* the footer text gets its own row */
@@ -149,6 +165,34 @@
         overflow-x: auto;
         scrollbar-width: none;
     }
+
+    /* drink page: everything in one column */
+    .drink-element {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 40px;
+    }
+    .drink-photo,
+    .drink-info {
+        width: 100%;
+    }
+    .drink-top {
+        padding: 23px 0 48px;
+    }
+    .drink-image {
+        height: 437px;
+        /* cuts the photo instead of stretching it */
+        object-fit: cover;
+    }
+    .drink-info h1 {
+        margin-top: 24px;
+    }
+    .drink-recipe {
+        padding-top: 56px;
+    }
+    .drink-more {
+        padding: 40px 0 64px;
+    }
 }
 
 /* 480px and below */
@@ -175,6 +219,46 @@
         flex-direction: column;
     }
 
+    /* smaller glass */
+    .glass {
+        width: 144px;
+        min-width: 144px;
+        height: 264px;
+    }
+    .glass-info {
+        padding-top: 30px;
+    }
+    .glass-label {
+        column-gap: 8px;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+    .glass-line {
+        width: 16px;
+        min-width: 16px;
+    }
+    .more-btn {
+        margin-left: 24px;
+    }
+
+    /* drink page */
+    .drink-top {
+        padding-top: 16px;
+    }
+    .drink-photo {
+        padding: 0 10px 10px 0;
+    }
+    .photo-line {
+        top: 10px;
+        left: 10px;
+    }
+    .drink-image {
+        height: auto;
+    }
+    .drink-info .long-name {
+        font-size: 44px;
+    }
+
     .cookie-element {
         flex-direction: column;
         align-items: stretch;
@@ -185,5 +269,12 @@
 @media (max-width: 320px) {
     h1 {
         font-size: 40px;
+    }
+    .drink-info .long-name {
+        font-size: 36px;
+    }
+    .fact-name {
+        width: 165px;
+        min-width: 165px;
     }
 }

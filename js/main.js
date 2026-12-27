@@ -8,6 +8,33 @@ let featuredIds = ['11000', '11007', '11005', '11008', '17196', '17212', '178325
 // The day of the month (1 to 31) picks one of the 8 drinks.
 let tonightId = featuredIds[new Date().getDate() % 8];
 
+// ---------- Types of drinks ----------
+
+// The names from the API, in the order of the menu page, with a title for each one.
+let categories = [
+    { name: 'Cocktail', title: 'Cocktails' },
+    { name: 'Ordinary Drink', title: 'Ordinary drinks' },
+    { name: 'Punch / Party Drink', title: 'Punches and party drinks' },
+    { name: 'Shake', title: 'Shakes' },
+    { name: 'Shot', title: 'Shots' },
+    { name: 'Coffee / Tea', title: 'Coffee and tea' },
+    { name: 'Cocoa', title: 'Cocoa' },
+    { name: 'Beer', title: 'Beer drinks' },
+    { name: 'Soft Drink', title: 'Soft drinks' },
+    { name: 'Homemade Liqueur', title: 'Homemade liqueurs' },
+    { name: 'Other / Unknown', title: 'Mixed drinks' }
+];
+
+// 'Shot' gives 'Shots'. A name that is not in the list stays the same.
+function getCategoryTitle(name) {
+    for (let item of categories) {
+        if (item.name === name) {
+            return item.title;
+        }
+    }
+    return name;
+}
+
 // ---------- Messages ----------
 
 // Shows a text in a box, for example "Loading drinks…"
@@ -157,6 +184,113 @@ function createCard(drink) {
     card.appendChild(info);
 
     return card;
+}
+
+// ---------- Poured glass ----------
+
+// The first word that is found in the name of the glass gives the shape.
+// Every shape has a picture, images/glass-martini.svg, and a class, shape-martini.
+let glassShapes = [
+    { word: 'martini', shape: 'martini' },
+    { word: 'cocktail', shape: 'martini' },
+    { word: 'margarita', shape: 'coupe' },
+    { word: 'coupe', shape: 'coupe' },
+    { word: 'nora', shape: 'coupe' },
+    { word: 'punch', shape: 'coupe' },
+    { word: 'wine', shape: 'wine' },
+    { word: 'sour', shape: 'wine' },
+    { word: 'brandy', shape: 'wine' },
+    { word: 'balloon', shape: 'wine' },
+    { word: 'flute', shape: 'flute' },
+    { word: 'cordial', shape: 'flute' },
+    { word: 'hurricane', shape: 'hurricane' },
+    { word: 'parfait', shape: 'hurricane' },
+    { word: 'mug', shape: 'mug' },
+    { word: 'cup', shape: 'mug' },
+    { word: 'jar', shape: 'mug' },
+    { word: 'pitcher', shape: 'mug' },
+    { word: 'beer', shape: 'beer' },
+    { word: 'pint', shape: 'beer' },
+    { word: 'shot', shape: 'shot' },
+    { word: 'pousse', shape: 'shot' },
+    { word: 'old-fashioned', shape: 'rocks' },
+    { word: 'whiskey', shape: 'rocks' }
+];
+
+// Highball, Collins and names that are not in the list get the tall glass.
+function getGlassShape(glassName) {
+    for (let item of glassShapes) {
+        if (glassName.toLowerCase().includes(item.word)) {
+            return item.shape;
+        }
+    }
+    return 'highball';
+}
+
+// ingredients is an array: [{ name: 'Light rum', measure: '2-3 oz' }, ...]
+function showGlass(ingredients, glassName, id) {
+    let glassBlock = document.getElementById('glass-block');
+    let labelsBox = document.getElementById('glass-labels');
+    let moreBtn = document.getElementById('more-btn');
+
+    // 1. the right glass and the colour of the drink
+    let shape = getGlassShape(glassName);
+    glassBlock.classList.add('shape-' + shape);
+    document.getElementById('glass-image').setAttribute('src', './images/glass-' + shape + '.svg');
+    document.getElementById('glass-liquid').style.backgroundColor = getDrinkColor(ingredients, id);
+
+    // 2. one label for each ingredient: a line, the name and the measure
+    ingredients.forEach(function (item, index) {
+        let label = document.createElement('li');
+        label.classList.add('glass-label');
+        // only the first 5 are visible at the beginning
+        if (index > 4) {
+            label.classList.add('label-extra');
+        }
+
+        let line = document.createElement('span');
+        line.classList.add('glass-line');
+        label.appendChild(line);
+
+        let text = document.createElement('p');
+        let name = document.createElement('span');
+        name.classList.add('glass-name');
+        name.textContent = item.name;
+        text.appendChild(name);
+
+        if (item.measure) {
+            let measure = document.createElement('span');
+            measure.textContent = item.measure;
+            text.appendChild(measure);
+        }
+
+        label.appendChild(text);
+        labelsBox.appendChild(label);
+    });
+
+    // 3. the More button
+    if (ingredients.length > 5) {
+        moreBtn.classList.add('more-show');
+    }
+    moreBtn.addEventListener('click', function () {
+        glassBlock.classList.toggle('show-all');
+        moreBtn.textContent = glassBlock.classList.contains('show-all') ? 'Less' : 'More';
+    });
+}
+
+// The API has strIngredient1 to strIngredient15 and strMeasure1 to strMeasure15.
+// This makes an array for showGlass.
+function getIngredients(drink) {
+    let ingredients = [];
+    for (let i = 1; i <= 15; i++) {
+        if (drink['strIngredient' + i]) {
+            ingredients.push({
+                name: drink['strIngredient' + i],
+                measure: drink['strMeasure' + i]
+            });
+        }
+    }
+    return ingredients;
 }
 
 // ---------- Header changes colour on scroll ----------

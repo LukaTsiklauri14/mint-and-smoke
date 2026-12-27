@@ -12,7 +12,10 @@
     <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/responsive.css">
+    <script defer src="./js/api.js"></script>
+    <script defer src="./js/colors.js"></script>
     <script defer src="./js/main.js"></script>
+    <script defer src="./js/drink.js"></script>
 </head>
 <body>
     <!-- header -->
@@ -37,11 +40,67 @@
     </header>
 
     <main>
-        <section class="page-title">
-            <div class="container">
-                <h1>Drink</h1>
-            </div>
+        <!-- js/drink.js shows "Loading", errors and "not found" here -->
+        <section class="page-title" id="drink-status">
+            <div class="container" id="drink-message"></div>
         </section>
+
+        <!-- hidden until js/drink.js has filled the empty elements -->
+        <div class="drink-page" id="drink-page">
+            <!-- photo and details -->
+            <section class="drink-top">
+                <div class="container drink-element">
+                    <figure class="drink-photo">
+                        <div class="photo-line"></div>
+                        <img class="drink-image" id="drink-image" src="" alt="">
+                    </figure>
+
+                    <div class="drink-info">
+                        <a class="text-link" href="menu.html">Back to the menu</a>
+                        <h1 id="drink-name"></h1>
+                        <ul class="drink-facts">
+                            <li><span class="fact-name">Type</span><span id="drink-type"></span></li>
+                            <li><span class="fact-name">Glass</span><span id="drink-glass"></span></li>
+                            <li><span class="fact-name">Contains alcohol</span><span id="drink-alcohol"></span></li>
+                            <li><span class="fact-name">Price</span><span id="drink-price"></span></li>
+                        </ul>
+                        <button class="btn" id="save-btn" type="button">Save for my table</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- poured glass and steps -->
+            <section class="drink-recipe">
+                <div class="container drink-element">
+                    <div class="drink-glass">
+                        <div class="glass-block" id="glass-block">
+                            <div class="glass">
+                                <div class="glass-liquid" id="glass-liquid"></div>
+                                <img class="glass-image" id="glass-image" src="./images/glass-highball.svg" alt="">
+                            </div>
+                            <div class="glass-info">
+                                <ul id="glass-labels"></ul>
+                                <button class="more-btn" id="more-btn" type="button">More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drink-steps">
+                        <h2>How to make it</h2>
+                        <ol class="steps" id="steps"></ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 drinks of the same type -->
+            <section class="drink-more">
+                <div class="container">
+                    <h2 id="more-title"></h2>
+                    <div id="more-message"></div>
+                    <div class="cards cards-four" id="more-drinks"></div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <!-- footer -->

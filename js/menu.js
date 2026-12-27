@@ -2,21 +2,6 @@
 
 let drinksPerPage = 9;
 
-// The order of the filter buttons, and the title above the drinks.
-let categories = [
-    { name: 'Cocktail', title: 'Cocktails' },
-    { name: 'Ordinary Drink', title: 'Ordinary drinks' },
-    { name: 'Punch / Party Drink', title: 'Punches and party drinks' },
-    { name: 'Shake', title: 'Shakes' },
-    { name: 'Shot', title: 'Shots' },
-    { name: 'Coffee / Tea', title: 'Coffee and tea' },
-    { name: 'Cocoa', title: 'Cocoa' },
-    { name: 'Beer', title: 'Beer drinks' },
-    { name: 'Soft Drink', title: 'Soft drinks' },
-    { name: 'Homemade Liqueur', title: 'Homemade liqueurs' },
-    { name: 'Other / Unknown', title: 'Mixed drinks' }
-];
-
 let searchForm = document.getElementById('search-form');
 let searchInput = document.getElementById('search');
 let filtersBox = document.getElementById('filters');
@@ -73,12 +58,7 @@ function getTitle() {
     if (filterKind === 'type') {
         return 'Non-alcoholic drinks';
     }
-    for (let item of categories) {
-        if (item.name === filterValue) {
-            return item.title;
-        }
-    }
-    return filterValue;
+    return getCategoryTitle(filterValue);
 }
 
 // ---------- Filter buttons ----------
@@ -91,6 +71,7 @@ function loadCategories() {
         let names = list.map((item) => item.strCategory);
 
         filtersBox.innerHTML = "";
+        // categories is the list in main.js, it gives the order of the buttons
         categories.forEach(function (item) {
             if (names.includes(item.name)) {
                 addFilterButton('category', item.name);
