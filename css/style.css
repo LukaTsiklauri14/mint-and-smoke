@@ -543,6 +543,236 @@ label {
     left: 6.2%;
 }
 
+/* home page */
+.home-title {
+    font-size: 58px;
+}
+
+/* home page: drink of the day */
+.hero {
+    padding: 48px 0 96px;
+    background-color: #bfe6d0;
+}
+.hero-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.hero-text {
+    width: 50%;
+}
+.hero-text .long-name {
+    font-size: 64px;
+}
+.hero-info {
+    max-width: 580px;
+    margin: 30px 0 28px;
+    font-size: 20px;
+}
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+}
+#tonight-message .btn {
+    margin-bottom: 28px;
+}
+/* the empty glass is hidden, but it keeps its space until the drink is loaded */
+.hero-glass {
+    width: 47%;
+    visibility: hidden;
+}
+.hero-show {
+    visibility: visible;
+}
+/* the section is mint, so this button needs a dark hover */
+.hero .more-btn:hover {
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+
+/* home page: house favourites */
+.favourites {
+    padding: 112px 0;
+}
+.favourites-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+    margin-bottom: 40px;
+}
+#favourites-message .btn {
+    margin-bottom: 40px;
+}
+.card-box {
+    width: 23.5%;
+}
+.card-box .card {
+    width: 100%;
+}
+/* the 2nd and the 4th card are lower */
+.card-box:nth-child(even) {
+    padding-top: 72px;
+}
+.price-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 28px;
+    margin-top: 56px;
+}
+.price-box {
+    width: 46.6%;
+}
+.price-row {
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+}
+.price-photo {
+    width: 92px;
+    min-width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background-color: #bfe6d0;
+    overflow: hidden;
+}
+.price-info {
+    /* takes all the space next to the photo */
+    flex: 1;
+}
+.price-line {
+    display: flex;
+    align-items: baseline;
+    column-gap: 10px;
+}
+.price-dots {
+    flex: 1;
+    border-bottom: 2px dotted #5a5966;
+}
+.price-ingredients {
+    color: #5a5966;
+}
+.price-row:hover .card-image {
+    transform: scale(1.04);
+}
+.price-row:hover .card-name {
+    color: #b0183c;
+}
+
+/* home page: types of drinks */
+.mood {
+    padding: 100px 0;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+}
+.mood :focus-visible {
+    outline-color: #bfe6d0;
+}
+.mood-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 2%;
+    margin-top: 48px;
+}
+.mood-tile {
+    width: 23.5%;
+}
+.mood-link {
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+.mood-link:hover {
+    color: #bfe6d0;
+}
+.mood-picture {
+    width: 130px;
+    margin-bottom: 20px;
+    position: relative;
+}
+.mood-glass {
+    display: block;
+    width: 100%;
+    /* in front of the liquid */
+    position: relative;
+}
+/* the liquid is its own picture and grows up from its bottom on hover */
+.mood-liquid {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 50% 87%;
+    transition: all 0.2s;
+}
+.mood-link:hover .mood-liquid {
+    transform: scaleY(1.15);
+}
+/* the martini liquid is a triangle, so it also grows wider */
+.liquid-martini {
+    transform-origin: 47% 52.5%;
+}
+.mood-link:hover .liquid-martini {
+    transform: scale(1.12);
+}
+
+/* home page: bar photo and opening hours */
+.visit {
+    padding: 112px 0 196px;
+}
+.visit-element {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.visit-photo {
+    width: 50.5%;
+    position: relative;
+}
+.visit-image {
+    display: block;
+    width: 100%;
+    height: 480px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+/* lies over the bottom right corner of the photo */
+.hours {
+    padding: 28px 32px;
+    border-radius: 6px;
+    background-color: #2b2a33;
+    color: #f7fbf8;
+    position: absolute;
+    right: -44px;
+    bottom: -84px;
+}
+.hours-title {
+    margin-bottom: 8px;
+    color: #bfe6d0;
+    font-family: "Caprasimo", serif;
+    font-size: 25px;
+}
+.hours li {
+    display: flex;
+    margin-top: 4px;
+    font-size: 17px;
+    white-space: nowrap;
+}
+.hours-day {
+    width: 192px;
+    font-weight: 700;
+}
+.visit-text {
+    width: 40.5%;
+}
+.visit-text p {
+    margin: 22px 0 28px;
+}
+
 /* drink page */
 .drink-page {
     display: none;

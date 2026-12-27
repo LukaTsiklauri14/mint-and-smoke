@@ -108,7 +108,7 @@ js/colors.js        Colours of the drinks for the poured glass
 js/main.js          Shared: burger, header scroll, cookie notice, saved drinks, drink card, drink of the day
 js/home.js  js/menu.js  js/drink.js  js/booking.js
 images/bar.jpg      Already in the folder. All drink photos come from the API
-images/*.svg        Drawings: glass-NAME.svg, 10 glasses (phase 3), drink-type icons (phase 4), zigzag.svg (phase 5)
+images/*.svg        Drawings: glass-NAME.svg, 10 glasses (phase 3), drink-type icons mood-NAME.svg and mood-NAME-liquid.svg (phase 4), zigzag.svg (phase 5)
 design/             Pictures of the finished design, for reference only (in .gitignore)
 course/             University lessons and CODE-STYLE.md (in .gitignore)
 presentation-notes.md  My notes for the presentation (in .gitignore). Update it in every phase

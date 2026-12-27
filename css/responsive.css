@@ -25,6 +25,30 @@
         width: 49%;
     }
 
+    /* home page */
+    .home-title {
+        font-size: 44px;
+    }
+    /* the glass goes under the text, so the ingredients have more space */
+    .hero-element {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 40px;
+    }
+    .hero-text,
+    .hero-glass {
+        width: 100%;
+    }
+    .favourites {
+        padding: 80px 0;
+    }
+    .card-box {
+        width: 49%;
+    }
+    .card-box:nth-child(even) {
+        padding-top: 32px;
+    }
+
     /* drink page */
     .drink-info .long-name {
         font-size: 46px;
@@ -166,6 +190,50 @@
         scrollbar-width: none;
     }
 
+    /* home page */
+    .home-title {
+        font-size: 36px;
+    }
+    .hero {
+        padding: 28px 0 56px;
+    }
+    .hero-text .long-name {
+        font-size: 57px;
+    }
+    .favourites {
+        padding: 64px 0;
+    }
+    .price-box {
+        width: 100%;
+    }
+    .price-photo {
+        width: 72px;
+        min-width: 72px;
+        height: 72px;
+    }
+    .mood {
+        padding: 64px 0;
+    }
+    .mood-tile {
+        width: 49%;
+    }
+    .visit {
+        padding: 64px 0;
+    }
+    .visit-element {
+        flex-direction: column;
+        align-items: flex-start;
+        /* space for the opening hours, they are lower than the photo */
+        row-gap: 144px;
+    }
+    .visit-photo,
+    .visit-text {
+        width: 100%;
+    }
+    .hours {
+        right: 0;
+    }
+
     /* drink page: everything in one column */
     .drink-element {
         flex-direction: column;
@@ -219,6 +287,31 @@
         flex-direction: column;
     }
 
+    /* home page */
+    .hero-text .long-name {
+        font-size: 44px;
+    }
+    .hero-links,
+    .favourites-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .mood-picture {
+        width: 84px;
+    }
+    .visit-image {
+        height: 270px;
+    }
+    .hours {
+        padding: 20px 16px;
+    }
+    .hours li {
+        font-size: 15px;
+    }
+    .hours-day {
+        width: 156px;
+    }
+
     /* smaller glass */
     .glass {
         width: 144px;
@@ -270,6 +363,7 @@
     h1 {
         font-size: 40px;
     }
+    .hero-text .long-name,
     .drink-info .long-name {
         font-size: 36px;
     }
