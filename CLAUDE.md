@@ -82,7 +82,9 @@ Error text goes on foam or white, never on mint.
 
 ### Details
 
-- Side padding: `clamp(20px, 6vw, 88px)`. Radius: 6px on buttons, fields and square photos. Circles only for small drink photos and heart buttons.
+- Side padding: `clamp(20px, 6vw, 88px)`, in the variable `--side`.
+- **Maximum content width: 1264px, centered**, on every page, including header, page titles and footer. Background colours still fill the whole window. Above 1440px, `css/responsive.css` changes `--side` to `calc((100% - 1264px) / 2)`. So every full-width section (also new ones) must use `var(--side)` as its left and right padding, and nothing else needs a `max-width`. 1440px and below does not change.
+- Radius: 6px on buttons, fields and square photos. Circles only for small drink photos and heart buttons.
 - Main button: cherry with white text. Header button: smoke with foam text. Secondary action: bold underlined text link.
 - Fields: 52px high, 2px smoke border, bold label above. An error turns the border cherry and adds a message below.
 - Booking receipt: mint panel with a zigzag bottom edge made with a CSS `mask` and `conic-gradient`.
@@ -251,6 +253,7 @@ Both password fields have a show/hide button with `type="button"`.
 
 | Width | Layout |
 |---|---|
+| above 1440px | Same as 1440px, but the content stays 1264px wide and centered |
 | above 1024px | Full design, menu grid 3 columns with the category list on the left |
 | 1024px and below | Smaller gaps in the header and pages, menu grid 2 columns with the category list |
 | 768px and below | As in the tablet pictures: burger menu, two-column sections stack, categories become one row that scrolls sideways, receipt goes below the form |

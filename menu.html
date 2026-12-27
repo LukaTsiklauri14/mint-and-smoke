@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 
+  <script src="js/api.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
@@ -33,9 +35,33 @@
   </header>
 
   <main>
-    <section class="page-title">
+    <section class="page-title menu-top">
       <h1>Menu</h1>
+
+      <form class="search" id="search-form" role="search">
+        <label for="search">Search by name</label>
+        <div class="search-row">
+          <input class="field" type="search" id="search" placeholder="Mojito" autocomplete="off">
+          <button class="button button-smoke" type="submit">Search</button>
+        </div>
+      </form>
     </section>
+
+    <div class="menu-layout">
+      <aside class="filters">
+        <p class="filters-title" id="filters-title">Type of drink</p>
+        <!-- js/menu.js adds the category buttons here -->
+        <div class="filters-list" id="filters" role="group" aria-labelledby="filters-title"></div>
+      </aside>
+
+      <section class="menu-drinks">
+        <h2 id="list-title" tabindex="-1">Cocktails</h2>
+        <!-- js/menu.js shows "Loading", errors and "nothing found" here -->
+        <div id="status" role="status"></div>
+        <div class="card-grid" id="drinks"></div>
+        <nav class="pages" id="pages" aria-label="Menu pages"></nav>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

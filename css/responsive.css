@@ -1,9 +1,28 @@
 /* Media queries only, from the widest screen to the narrowest */
 
+/* ---------- Wider than 1440px: the content stops growing ---------- */
+@media (min-width: 1441px) {
+  :root {
+    /* The content is 1264px wide. The rest of the width is split between the two sides.
+       It is padding, so the background colours still fill the whole window. */
+    --side: calc((100% - 1264px) / 2);
+  }
+}
+
 /* ---------- 1024px and below ---------- */
 @media (max-width: 1024px) {
   .site-nav {
     gap: 22px;
+  }
+
+  .menu-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
   }
 
   .site-footer {
@@ -97,10 +116,47 @@
   }
 }
 
+/* ---------- 768px and below: menu page ---------- */
+@media (max-width: 768px) {
+  .menu-layout {
+    display: block;
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .filters-title {
+    padding-left: 0;
+  }
+
+  /* The categories become one row that scrolls sideways */
+  .filters-list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-drinks {
+    margin-top: 28px;
+  }
+}
+
 /* ---------- 480px and below ---------- */
 @media (max-width: 480px) {
   .page-title {
     padding-top: 24px;
+  }
+
+  .menu-top {
+    display: block;
+  }
+
+  .search {
+    margin-top: 28px;
+  }
+
+  /* The price goes under the name */
+  .card-info {
+    flex-direction: column;
   }
 
   .cookie-notice {
