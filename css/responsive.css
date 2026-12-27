@@ -80,12 +80,24 @@
         padding-left: 0;
         margin-top: 10px;
     }
-    /* the hours may go under the day if there is no space */
+    /* a smaller photo, so long names have more space */
+    .receipt-list .receipt-image {
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+    }
+    .receipt-list .receipt-row {
+        column-gap: 8px;
+    }
+    /* the hours go under the day */
     .hours-side {
         padding: 28px 20px;
     }
     .hours-side li {
-        flex-wrap: wrap;
+        flex-direction: column;
+    }
+    .coupon-text h2 {
+        font-size: 24px;
     }
 
     /* the footer text gets its own row */
@@ -305,6 +317,10 @@
         flex-direction: column;
         row-gap: 48px;
     }
+    /* the card is wide again, so the day and the hours are in one row */
+    .hours-side li {
+        flex-direction: row;
+    }
     .booking-form,
     .booking-side {
         width: 100%;
@@ -485,6 +501,9 @@
     }
     .booking-top .long-name {
         font-size: 40px;
+    }
+    .hours-side li {
+        flex-direction: column;
     }
     .contact-label {
         width: 62px;
